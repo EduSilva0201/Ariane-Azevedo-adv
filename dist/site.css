@@ -110,7 +110,12 @@ h1 em, h2 em { color: var(--gold); font-weight: 400; }
 .credentials dt { color: var(--gold); font-weight: 700; }
 .credentials dd { margin: .3rem 0 0; line-height: 1.5; }
 .practice-list { align-self: center; }
-.practice-section { background: var(--ink); color: var(--paper); }
+.practice-section { color: var(--paper); }
+.practice-section > .shell, .contact > .shell {
+  padding-inline: clamp(1.35rem, 5vw, 5rem);
+  border-radius: clamp(1rem, 3vw, 2.5rem);
+}
+.practice-section > .shell { background: var(--ink); }
 .practice-section h2, .practice-section h2 em, .practice-section .eyebrow, .practice-section summary span { color: #e3c78c; }
 .practice-section details { border-color: #caa97555; }
 .practice-section summary { transition: color .2s ease; }
@@ -126,15 +131,37 @@ summary span::before, summary span::after { content: ""; position: absolute; top
 summary span::after { transform: rotate(90deg); }
 details[open] summary span::after { transform: rotate(0); }
 details p { margin: 0 1.5rem 1.25rem 0; }
-.contact { background: #172842; color: var(--paper); }
-.hero, .practice-section, .contact { --section-edge: clamp(3rem, 7vw, 6rem); }
-.hero::after, .practice-section::before, .practice-section::after, .contact::before, .contact::after { content: ""; display: block; height: var(--section-edge); }
-.hero::after { background: linear-gradient(to bottom, #101e34, #344258 30%, #9d9da3 65%, var(--paper)); }
-.practice-section::before { background: linear-gradient(to bottom, var(--paper), #9d9da3 35%, #344258 70%, var(--ink)); }
-.practice-section::after { background: linear-gradient(to bottom, var(--ink), #344258 30%, #9d9da3 65%, var(--paper)); }
-.contact::before { background: linear-gradient(to bottom, var(--paper), #a1a4ad 35%, #41516a 70%, #172842); }
-.contact::after { background: linear-gradient(to bottom, #172842, #41516a 30%, #a1a4ad 65%, var(--paper)); }
-.about { background: linear-gradient(to bottom, var(--paper), #f1eade 14%, #f1eade 86%, var(--paper)); }
+.contact { color: var(--paper); }
+.contact > .shell { background: #172842; }
+.hero { padding-bottom: clamp(.85rem, 3vw, 2.5rem); }
+.highlights {
+  position: relative;
+  margin-top: clamp(-1.5rem, -2vw, -.85rem);
+  padding: clamp(1rem, 3vw, 2.2rem);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--paper);
+}
+.highlights div { border-top: 0; padding-top: 0; }
+.about > .shell {
+  background: #f1eade;
+  border-radius: clamp(1rem, 3vw, 2.5rem);
+  padding-inline: clamp(1.35rem, 5vw, 5rem);
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .about > .shell, .practice-section > .shell, .contact > .shell, main > .section-space > h2, main > .editorial > h2, #consultoria > .editorial-photo {
+      transform-origin: center top;
+      animation: section-arrival linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 65%;
+    }
+  }
+}
+@keyframes section-arrival {
+  from { transform: perspective(1050px) translateY(.8rem) rotateX(-9deg) scale(.98); }
+  to { transform: perspective(1050px) translateY(0) rotateX(0) scale(1); }
+}
 .contact-inner { padding-block: clamp(3rem, 7vw, 6rem); display: flex; align-items: end; justify-content: space-between; gap: 2rem; }
 .contact .eyebrow, .contact h2 em { color: #e3c78c; }
 .contact-links { display: flex; align-items: center; gap: 1.4rem; }
