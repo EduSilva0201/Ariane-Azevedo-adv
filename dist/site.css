@@ -55,17 +55,20 @@ h1 em, h2 em { color: var(--gold); font-weight: 400; }
   --button-fill: #35445c;
   --button-text: #f7e0b2;
 }
-.hero { background: var(--ink); color: var(--paper); overflow: hidden; }
+.hero { background: var(--ink); color: var(--paper); overflow: hidden; --hero-ease: cubic-bezier(.22,.72,.23,1); }
 .hero-stage { --name-size: clamp(6rem, 15vw, 13.5rem); position: relative; isolation: isolate; display: grid; align-items: end; min-height: clamp(34rem, 54vw, 44rem); }
 .hero h1 { color: #e8cd95; font: 400 var(--name-size)/.88 var(--serif); letter-spacing: -.035em; }
 .hero-first, .hero-last { position: absolute; display: block; white-space: nowrap; }
-.hero-first { top: 8%; left: 0; animation: name-entrance .8s both ease-out; }
-.hero-last { top: 39%; right: 47%; font-size: .96em; font-style: italic; letter-spacing: -.018em; animation: surname-entrance .85s .12s both ease-out; }
-.hero-figure { position: absolute; z-index: 1; bottom: 0; left: 68%; width: min(51%, 43rem); height: 97%; margin: 0; overflow: hidden; pointer-events: none; animation: portrait-entrance .85s 160ms both ease-out; transform: translateX(-50%); }
+.hero-first { top: 8%; left: 0; animation: name-entrance .9s var(--hero-ease) both; }
+.hero-last { top: 39%; right: 47%; font-size: .96em; font-style: italic; letter-spacing: -.018em; animation: name-entrance 1.05s .15s var(--hero-ease) both; }
+.hero-figure { position: absolute; z-index: 1; bottom: 0; left: 68%; width: min(51%, 43rem); height: 97%; margin: 0; overflow: hidden; pointer-events: none; animation: portrait-entrance 1.12s .24s var(--hero-ease) both; transform: translateX(-50%); }
 .portrait { display: block; position: absolute; left: 0; bottom: -7%; width: 100%; height: 107%; object-fit: contain; object-position: center bottom; }
-.portrait-gold { filter: grayscale(1) sepia(.82) contrast(1.16); opacity: 0; mask-image: radial-gradient(circle 9rem at var(--mask-x, 50%) var(--mask-y, 50%), black 55%, transparent 100%); transition: opacity .25s ease; }
-.is-tracking .portrait-gold { opacity: 1; }
-.hero-copy { position: relative; z-index: 3; max-width: 21rem; padding: 0 0 2rem; animation: name-entrance .8s both ease-out; }
+.hero-copy { position: relative; z-index: 3; max-width: 21rem; padding: 0 0 2rem; }
+.hero-copy > :nth-child(1) { animation: copy-entrance .65s .35s var(--hero-ease) both; }
+.hero-copy > :nth-child(2) { animation: copy-entrance .65s .43s var(--hero-ease) both; }
+.hero-copy > :nth-child(3) { animation: copy-entrance .65s .51s var(--hero-ease) both; }
+.hero-copy > :nth-child(4) { animation: copy-entrance .65s .6s var(--hero-ease) both; }
+.hero-copy:focus-within > * { animation: none; }
 .hero-copy .eyebrow { color: #e8cd95; }
 .hero-copy .hero-description { font-size: 1.05rem; margin: .85rem 0 1.1rem; }
 .hero-intro { margin: 0 0 1.1rem; font-size: 1rem; }
@@ -81,9 +84,27 @@ h1 em, h2 em { color: var(--gold); font-weight: 400; }
   .hero-stage { --name-size: clamp(13.5rem, 12.5vw, 15rem); }
   .hero-last { right: calc(32% + 12rem); }
 }
-@keyframes name-entrance { from { opacity: 0; transform: translateY(.38em); clip-path: inset(0 0 100%); } to { opacity: 1; transform: translateY(0); clip-path: inset(0 -6% -.25em); } }
-@keyframes surname-entrance { from { opacity: 0; transform: translateY(.38em); } to { opacity: 1; transform: translateY(0); } }
-@keyframes portrait-entrance { from { opacity: 0; } to { opacity: 1; } }
+@keyframes name-entrance {
+  from { opacity: .15; transform: translateY(.22em); clip-path: inset(0 -12% 100%); }
+  to { opacity: 1; transform: translateY(0); clip-path: inset(-.15em -12% -.28em); }
+}
+@keyframes portrait-entrance {
+  from { opacity: .15; clip-path: polygon(24% 0, 84% 0, 74% 100%, 13% 100%); }
+  to { opacity: 1; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+}
+@keyframes copy-entrance { from { opacity: 0; translate: 0 .75rem; } }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .hero { view-timeline-name: --hero-exit; }
+    .portrait {
+      transform-origin: center bottom;
+      animation: portrait-exit linear both;
+      animation-timeline: --hero-exit;
+      animation-range: exit 0% exit 65%;
+    }
+  }
+}
+@keyframes portrait-exit { from { scale: 1; } to { scale: 1.035; } }
 @media (max-width: 760px) {
   .hero-stage { --name-size: clamp(4.3rem, 17vw, 8rem); min-height: auto; padding-top: 2rem; }
   .hero-first, .hero-last { position: relative; inset: auto; }
