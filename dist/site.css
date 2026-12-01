@@ -38,9 +38,9 @@ h1 em, h2 em { color: var(--gold); font-weight: 400; }
 .hero h1 span { display: block; width: max-content; animation: name-entrance .95s both cubic-bezier(.2,.65,.2,1); }
 .hero h1 span:first-child { color: #e8cd95; }
 .hero h1 span:last-child { margin: .095em 0 0 auto; color: transparent; -webkit-text-stroke: 1px #d8bb7d; animation-delay: 130ms; }
-.hero-figure { position: absolute; z-index: 1; bottom: 0; left: 52%; width: clamp(22rem, 41vw, 37rem); height: 94%; margin: 0; pointer-events: none; transform: translateX(-50%); animation: portrait-entrance 1.15s 160ms both cubic-bezier(.2,.65,.2,1); }
-.portrait { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: center bottom; transform: translate(var(--portrait-x, 0),var(--portrait-y, 0)); transition: transform .28s ease-out; }
-.portrait-gold { filter: grayscale(1) sepia(.82) contrast(1.16); opacity: 0; mask-image: radial-gradient(circle 9rem at var(--mask-x, 50%) var(--mask-y, 50%), black 55%, transparent 100%); transition: opacity .25s ease, transform .28s ease-out; }
+.hero-figure { position: absolute; z-index: 1; bottom: 0; left: 57%; width: clamp(22rem, 42vw, 38rem); height: 92%; margin: 0; overflow: hidden; pointer-events: none; transform: translateX(-50%); animation: portrait-entrance .85s 160ms both ease-out; }
+.portrait { display: block; position: absolute; left: 0; bottom: -7%; width: 100%; height: 107%; object-fit: contain; object-position: center bottom; }
+.portrait-gold { filter: grayscale(1) sepia(.82) contrast(1.16); opacity: 0; mask-image: radial-gradient(circle 9rem at var(--mask-x, 50%) var(--mask-y, 50%), black 55%, transparent 100%); transition: opacity .25s ease; }
 .is-tracking .portrait-gold { opacity: 1; }
 .hero-copy { position: relative; z-index: 2; max-width: 20rem; padding: 1.1rem 1.25rem 1.3rem 0; margin: 0 0 2rem; background: linear-gradient(90deg,#101e34 64%,transparent); animation: name-entrance .8s .3s both ease-out; }
 .hero-copy .eyebrow { color: #e8cd95; }
@@ -49,7 +49,7 @@ h1 em, h2 em { color: var(--gold); font-weight: 400; }
 .hero-copy .button:hover { background: #f8e3b6; }
 .hero-caption { position: relative; z-index: 2; display: flex; justify-content: space-between; gap: 1rem; padding-block: 1rem; border-block: 1px solid #cfb88155; color: #f2e0bb; font-size: .875rem; font-weight: 600; }
 @keyframes name-entrance { from { opacity: 0; transform: translateY(.38em); clip-path: inset(0 0 100%); } to { opacity: 1; transform: translateY(0); clip-path: inset(0 -6% -.25em); } }
-@keyframes portrait-entrance { from { opacity: 0; transform: translate(-50%, 2rem); } to { opacity: 1; } }
+@keyframes portrait-entrance { from { opacity: 0; } to { opacity: 1; } }
 @media (max-width: 760px) {
   .hero-stage { min-height: auto; padding-top: 2.1rem; }
   .hero h1 { position: relative; top: auto; font-size: clamp(4.4rem, 18.5vw, 9.5rem); }
