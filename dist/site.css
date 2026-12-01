@@ -47,6 +47,11 @@ h1 em, h2 em { color: var(--gold); font-weight: 400; }
 .hero-copy .button { background: #e8cd95; color: #101e34; }
 .hero-copy .button:hover { background: #f8e3b6; }
 .hero-caption { position: relative; z-index: 2; display: flex; justify-content: space-between; gap: 1rem; padding-block: 1rem; border-block: 1px solid #cfb88155; color: #f2e0bb; font-size: .875rem; font-weight: 600; }
+@media (min-width: 90rem) {
+  .shell { width: min(100% - 8rem, 104rem); }
+  .hero-stage { --name-size: clamp(13.5rem, 12.5vw, 15rem); }
+  .hero-last { right: calc(32% + 12rem); }
+}
 @keyframes name-entrance { from { opacity: 0; transform: translateY(.38em); clip-path: inset(0 0 100%); } to { opacity: 1; transform: translateY(0); clip-path: inset(0 -6% -.25em); } }
 @keyframes surname-entrance { from { opacity: 0; transform: translateY(.38em); } to { opacity: 1; transform: translateY(0); } }
 @keyframes portrait-entrance { from { opacity: 0; } to { opacity: 1; } }
