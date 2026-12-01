@@ -14,6 +14,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="site.css">
+  <script src="site.js" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -47,16 +48,27 @@
     <section class="hero shell" id="inicio" aria-labelledby="nome">
       <div class="hero-copy">
         <p class="eyebrow"><span></span> Advocacia humanizada</p>
-        <h1 id="nome">Ariane<br><em>Azevedo.</em></h1>
+        <h1 id="nome"><span>Ariane</span><em>Azevedo</em></h1>
         <p class="hero-description">Advocacia e consultoria jurídica com atenção à realidade de cada pessoa.</p>
         <a class="button" href="#contato">Canais de contato</a>
       </div>
-      <div class="hero-media">
-        <img src="abertura.jpg" alt="" width="1024" height="1280" fetchpriority="high">
-        <div class="hero-sweep" aria-hidden="true"></div>
-      </div>
+      <figure class="hero-figure">
+        <div class="hero-media" id="imagem-abertura">
+          <img src="abertura.jpg" alt="" width="1024" height="1280" fetchpriority="high">
+          <div class="hero-alternate" aria-hidden="true"></div>
+          <div class="hero-sweep" aria-hidden="true"></div>
+        </div>
+        <button class="image-switch" type="button" aria-label="Alternar tratamento da imagem" aria-controls="imagem-abertura" aria-pressed="false" hidden>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8" stroke="currentColor"/><path d="M12 4a8 8 0 1 1 0 16Z" fill="currentColor"/></svg>
+        </button>
+      </figure>
       <div class="hero-caption"><span>Goiânia/GO · Brasília/DF · Online em todo o Brasil</span><span>OAB/GO 75.192</span></div>
     </section>
+    <dl class="shell highlights" aria-label="Formação e atuação">
+      <div><dt>FGV</dt><dd>MBA em Gestão Empresarial</dd></div>
+      <div><dt>STF · STM</dt><dd>Atuação em tribunais superiores</dd></div>
+      <div><dt>CIDH</dt><dd>Sistema Interamericano de Direitos Humanos</dd></div>
+    </dl>
     <section class="about" id="sobre" aria-labelledby="sobre-titulo">
       <div class="shell editorial">
         <p class="eyebrow"><span></span> Perfil profissional</p>
@@ -71,28 +83,30 @@
         </div>
       </div>
     </section>
-    <section class="shell editorial practice" id="atuacao" aria-labelledby="atuacao-titulo">
-      <div>
-        <p class="eyebrow"><span></span> Atuação jurídica</p>
-        <h2 id="atuacao-titulo">Frentes de <em>atuação.</em></h2>
-      </div>
-      <div class="practice-list">
-        <details>
-          <summary>Advocacia contenciosa <span aria-hidden="true"></span></summary>
-          <p>Atuação em demandas judiciais e administrativas, com elaboração de peças processuais, recursos e sustentações orais. Experiência perante tribunais estaduais e federais.</p>
-        </details>
-        <details>
-          <summary>Consultoria jurídica <span aria-hidden="true"></span></summary>
-          <p>Análise jurídica de demandas, desenvolvimento de estratégias e acompanhamento de negociações e acordos.</p>
-        </details>
-        <details>
-          <summary>Direitos fundamentais <span aria-hidden="true"></span></summary>
-          <p>Defesa de direitos fundamentais e experiência de atuação perante a Comissão Interamericana de Direitos Humanos (CIDH).</p>
-        </details>
-        <details>
-          <summary>Tribunais superiores <span aria-hidden="true"></span></summary>
-          <p>Experiência perante o Supremo Tribunal Federal (STF) e o Superior Tribunal Militar (STM).</p>
-        </details>
+    <section class="practice-section" id="atuacao" aria-labelledby="atuacao-titulo">
+      <div class="shell editorial practice">
+        <div>
+          <p class="eyebrow"><span></span> Atuação jurídica</p>
+          <h2 id="atuacao-titulo">Frentes de <em>atuação.</em></h2>
+        </div>
+        <div class="practice-list">
+          <details>
+            <summary>Advocacia contenciosa <span aria-hidden="true"></span></summary>
+            <p>Atuação em demandas judiciais e administrativas, com elaboração de peças processuais, recursos e sustentações orais. Experiência perante tribunais estaduais e federais.</p>
+          </details>
+          <details>
+            <summary>Consultoria jurídica <span aria-hidden="true"></span></summary>
+            <p>Análise jurídica de demandas, desenvolvimento de estratégias e acompanhamento de negociações e acordos.</p>
+          </details>
+          <details>
+            <summary>Direitos fundamentais <span aria-hidden="true"></span></summary>
+            <p>Defesa de direitos fundamentais e experiência de atuação perante a Comissão Interamericana de Direitos Humanos (CIDH).</p>
+          </details>
+          <details>
+            <summary>Tribunais superiores <span aria-hidden="true"></span></summary>
+            <p>Experiência perante o Supremo Tribunal Federal (STF) e o Superior Tribunal Militar (STM).</p>
+          </details>
+        </div>
       </div>
     </section>
     <section class="contact" id="contato" aria-labelledby="contato-titulo">
