@@ -60,12 +60,36 @@ h1 em, h2 em { color: var(--gold); font-weight: 400; }
 .highlights div { border-top: 1px solid var(--line); padding-top: .85rem; }
 .highlights dt { font: clamp(2rem, 4vw, 3.2rem)/1 var(--serif); color: var(--gold); }
 .highlights dd { margin: .3rem 0 0; line-height: 1.45; }
-.about { background: #f1eade; }
 .section-space { padding-block: clamp(3.5rem, 8vw, 8rem); }
 .area-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: clamp(1.75rem, 4vw, 3rem); }
-.area-card { padding: clamp(1.2rem, 2.4vw, 2rem); border: 1px solid var(--line); background: var(--paper); }
-.area-card h3 { display: flex; align-items: baseline; gap: .65rem; margin: 0; color: var(--gold); font: 400 1.85rem/1.08 var(--serif); }
-.area-card h3::before { content: ""; width: .43rem; height: .43rem; background: currentColor; transform: rotate(45deg); flex: none; }
+.area-card {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-content: start;
+  padding: clamp(1.35rem, 2.5vw, 2.1rem);
+  border: 1px solid #a68751;
+  border-radius: 1rem;
+  background: linear-gradient(145deg, #243a55, #101e34 68%);
+  color: var(--paper);
+  box-shadow: 0 .75rem 1.5rem #101e341b;
+}
+.area-card::before, .area-card::after { content: ""; position: absolute; z-index: -1; inset: 0; border-radius: inherit; pointer-events: none; }
+.area-card::before { background: radial-gradient(circle, #e8cd9550 1px, transparent 1.3px) top right / 10px 10px; mask-image: radial-gradient(ellipse 8rem 6rem at 100% 0, black, transparent); }
+.area-card::after { background: radial-gradient(ellipse 13rem 10rem at var(--card-x, 50%) var(--card-y, 50%), #e8cd9530, transparent); opacity: 0; transition: opacity .25s ease; }
+.area-card h3 { display: grid; gap: .8rem; margin: 0; color: #f0d49b; font: 400 1.95rem/1.08 var(--serif); }
+.area-card h3::before { content: ""; display: block; width: .7rem; height: .7rem; border: 1px solid currentColor; transform: rotate(45deg); margin-left: .15rem; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .area-card { transform: perspective(900px) rotateX(var(--card-tilt-x, 0deg)) rotateY(var(--card-tilt-y, 0deg)); transition: transform .24s ease-out, box-shadow .24s ease-out; }
+  .area-card:hover { box-shadow: 0 1.15rem 2.2rem #101e3433; }
+  .area-card:hover::after { opacity: 1; }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .area-card { animation: card-arrival linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+  }
+}
+@keyframes card-arrival { from { opacity: .65; translate: 0 1.1rem; } }
 .area-card p, .section-note, .privacy p { line-height: 1.65; }
 .area-card p { margin: .8rem 0 0; }
 .section-note { margin-top: 1.5rem; }
@@ -102,7 +126,15 @@ summary span::before, summary span::after { content: ""; position: absolute; top
 summary span::after { transform: rotate(90deg); }
 details[open] summary span::after { transform: rotate(0); }
 details p { margin: 0 1.5rem 1.25rem 0; }
-.contact { background: #172842; color: var(--paper); border-top: 1px solid #caa97555; }
+.contact { background: #172842; color: var(--paper); }
+.hero, .practice-section, .contact { --section-edge: clamp(3rem, 7vw, 6rem); }
+.hero::after, .practice-section::before, .practice-section::after, .contact::before, .contact::after { content: ""; display: block; height: var(--section-edge); }
+.hero::after { background: linear-gradient(to bottom, #101e34, #344258 30%, #9d9da3 65%, var(--paper)); }
+.practice-section::before { background: linear-gradient(to bottom, var(--paper), #9d9da3 35%, #344258 70%, var(--ink)); }
+.practice-section::after { background: linear-gradient(to bottom, var(--ink), #344258 30%, #9d9da3 65%, var(--paper)); }
+.contact::before { background: linear-gradient(to bottom, var(--paper), #a1a4ad 35%, #41516a 70%, #172842); }
+.contact::after { background: linear-gradient(to bottom, #172842, #41516a 30%, #a1a4ad 65%, var(--paper)); }
+.about { background: linear-gradient(to bottom, var(--paper), #f1eade 14%, #f1eade 86%, var(--paper)); }
 .contact-inner { padding-block: clamp(3rem, 7vw, 6rem); display: flex; align-items: end; justify-content: space-between; gap: 2rem; }
 .contact .eyebrow, .contact h2 em { color: #e3c78c; }
 .contact-links { display: flex; align-items: center; gap: 1.4rem; }
