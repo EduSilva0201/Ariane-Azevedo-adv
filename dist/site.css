@@ -22,15 +22,39 @@ a:hover { color: var(--gold); }
 .monogram { width: 3.35rem; height: auto; flex: none; }
 nav { display: flex; align-items: center; gap: clamp(1rem, 3vw, 2.5rem); }
 nav a { text-decoration: none; font-size: .9375rem; font-weight: 600; }
-.nav-contact { border: 1px solid var(--line); padding: .65rem 1.15rem; }
 .eyebrow { display: flex; align-items: center; gap: .65rem; color: var(--gold); font-size: .875rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; margin: 0 0 1rem; }
 .eyebrow span { display: inline-block; width: 1.65rem; border-top: 1px solid currentColor; }
 h1, h2 { font-family: var(--serif); font-weight: 400; margin: 0; line-height: .9; letter-spacing: -.015em; }
 h2 { font-family: "Cormorant Garamond", var(--serif); font-weight: 600; font-size: clamp(2.9rem, 5.6vw, 5.4rem); }
 h1 em, h2 em { color: var(--gold); font-weight: 400; }
 .hero-description { max-width: 25rem; font-size: clamp(1.05rem, 1.5vw, 1.25rem); line-height: 1.6; margin: 1.6rem 0 1.85rem; }
-.button { display: inline-flex; align-items: center; min-height: 3.15rem; padding: .65rem 1.4rem; background: var(--ink); color: white; text-decoration: none; font-weight: 600; transition: background .2s ease; }
-.button:hover { background: #253750; color: white; }
+:is(.button, .nav-contact, .area-contact, .whatsapp-fixed, .hero-actions > a, .contact-links > a) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.85rem;
+  padding: .62rem 1.2rem;
+  border: 1px solid var(--button-border, transparent);
+  border-radius: 999px;
+  background: linear-gradient(var(--button-fill), var(--button-fill)) left center / 0% 100% no-repeat, var(--button-base, transparent);
+  color: var(--button-text, var(--ink));
+  text-decoration: none;
+  font-weight: 600;
+  line-height: 1.25;
+  transition: background-size .32s cubic-bezier(.22,.75,.26,1), border-color .25s ease, transform .15s ease;
+}
+:is(.button, .nav-contact, .area-contact, .whatsapp-fixed, .hero-actions > a, .contact-links > a):is(:hover, :focus-visible, :active) {
+  background-size: 100% 100%;
+  color: var(--button-text, var(--ink));
+}
+:is(.button, .nav-contact, .area-contact, .whatsapp-fixed, .hero-actions > a, .contact-links > a):active { transform: scale(.97); }
+.button { --button-base: #e8cd95; --button-fill: #f8e3b6; }
+.nav-contact { --button-border: #b69b68; --button-fill: #eadfc9; }
+.hero-actions > a:not(.button), .area-contact, .contact-links > a:not(.button) {
+  --button-border: #b49b68;
+  --button-fill: #35445c;
+  --button-text: #f7e0b2;
+}
 .hero { background: var(--ink); color: var(--paper); overflow: hidden; }
 .hero-stage { --name-size: clamp(6rem, 15vw, 13.5rem); position: relative; isolation: isolate; display: grid; align-items: end; min-height: clamp(34rem, 54vw, 44rem); }
 .hero h1 { color: #e8cd95; font: 400 var(--name-size)/.88 var(--serif); letter-spacing: -.035em; }
@@ -46,14 +70,11 @@ h1 em, h2 em { color: var(--gold); font-weight: 400; }
 .hero-copy .hero-description { font-size: 1.05rem; margin: .85rem 0 1.1rem; }
 .hero-intro { margin: 0 0 1.1rem; font-size: 1rem; }
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1rem; }
-.hero-actions > a:not(.button):hover { color: #e8cd95; }
 @media (min-width: 761px) {
   .hero .hero-stage { min-height: clamp(45rem, 59vw, 51rem); }
   .hero .hero-last { top: 32%; }
   .hero .hero-copy { max-width: min(47%, 32rem); }
 }
-.hero-copy .button { background: #e8cd95; color: #101e34; }
-.hero-copy .button:hover { background: #f8e3b6; }
 .hero-caption { position: relative; z-index: 2; display: flex; justify-content: space-between; gap: 1rem; padding-block: 1rem; border-block: 1px solid #cfb88155; color: #f2e0bb; font-size: .875rem; font-weight: 600; }
 @media (min-width: 90rem) {
   .shell { width: min(100% - 8rem, 104rem); }
@@ -114,8 +135,7 @@ h1 em, h2 em { color: var(--gold); font-weight: 400; }
 .area-card details p { margin: .75rem 0 1rem; }
 .area-card ul, .detail-list { padding-left: 1.2rem; line-height: 1.6; }
 .area-card li + li, .detail-list li + li { margin-top: .45rem; }
-.area-contact { align-self: end; justify-self: start; margin-top: 1rem; padding-block: .4rem; color: #f0d49b; font-weight: 600; }
-.area-contact:hover { color: white; }
+.area-contact { align-self: end; justify-self: start; margin-top: 1rem; }
 .help-section { padding-bottom: clamp(2rem, 5vw, 4rem); }
 .help-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15.5rem), 1fr)); gap: .85rem; margin-top: 2rem; }
 .help-card { display: grid; align-content: start; gap: .45rem; min-height: 6.75rem; padding: 1rem 1.15rem; border: 1px solid var(--line); border-radius: .7rem; text-decoration: none; transition: background .2s ease, border-color .2s ease; }
@@ -195,8 +215,7 @@ details p { margin: 0 1.5rem 1.25rem 0; }
   from { transform: perspective(1050px) translateY(.8rem) rotateX(-9deg) scale(.98); }
   to { transform: perspective(1050px) translateY(0) rotateX(0) scale(1); }
 }
-.whatsapp-fixed { position: fixed; z-index: 8; right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom)); padding: .7rem 1rem; border: 1px solid #c5a46d; border-radius: 99rem; background: #142349; color: white; box-shadow: 0 .25rem .8rem #0b192f30; text-decoration: none; font-weight: 600; }
-.whatsapp-fixed:hover { color: #f0d49b; }
+.whatsapp-fixed { --button-base: #142349; --button-fill: #354d71; --button-border: #c5a46d; --button-text: white; position: fixed; z-index: 8; right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom)); box-shadow: 0 .25rem .8rem #0b192f30; }
 .footer p { max-width: 36rem; }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
@@ -212,9 +231,6 @@ details p { margin: 0 1.5rem 1.25rem 0; }
 .contact-links { display: flex; align-items: center; gap: 1.4rem; }
 .locations { line-height: 1.65; margin: 1.25rem 0 0; }
 .locations a { color: #e3c78c; }
-.contact-links a:hover { color: #e3c78c; }
-.contact-links .button { color: var(--gold); background: var(--paper); }
-.contact-links .button:hover { color: var(--gold); background: #e3c78c; }
 .footer { display: flex; justify-content: space-between; gap: 1rem; padding-block: 1.5rem 4rem; font-size: .875rem; }
 h2 { color: var(--gold); }
 .contact h2 { color: #e3c78c; }
@@ -246,4 +262,5 @@ h2 { color: var(--gold); }
   html { scroll-behavior: auto; }
 
   *, *::before, *::after { transition: none !important; animation: none !important; }
+  :is(.button, .nav-contact, .area-contact, .whatsapp-fixed, .hero-actions > a, .contact-links > a):active { transform: none; }
 }
