@@ -32,26 +32,31 @@ h1 em, h2 em { color: var(--gold); font-weight: 400; }
 .button { display: inline-flex; align-items: center; min-height: 3.15rem; padding: .65rem 1.4rem; background: var(--ink); color: white; text-decoration: none; font-weight: 600; transition: background .2s ease; }
 .button:hover { background: #253750; color: white; }
 .hero { background: #101e34; color: var(--paper); overflow: hidden; }
-.hero-stage { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: center; min-height: clamp(33rem, 49vw, 44rem); }
-.hero h1 { color: #e8cd95; font-size: clamp(5.3rem, 10.6vw, 10rem); line-height: .82; letter-spacing: -.035em; }
-.hero h1 span { display: block; }
-.hero-figure { position: relative; align-self: end; width: 100%; height: clamp(31rem, 47vw, 42rem); margin: 0; overflow: hidden; pointer-events: none; animation: portrait-entrance .85s 160ms both ease-out; }
+.hero-stage { --name-size: clamp(6rem, 15vw, 13.5rem); position: relative; isolation: isolate; display: grid; align-items: end; min-height: clamp(34rem, 54vw, 44rem); }
+.hero h1, .hero-last-front { color: #e8cd95; font: 400 var(--name-size)/.88 var(--serif); letter-spacing: -.035em; }
+.hero-first, .hero-last { position: absolute; display: block; white-space: nowrap; }
+.hero-first { top: 8%; left: 0; animation: name-entrance .8s both ease-out; }
+.hero-last { top: 44%; left: 9%; animation: name-entrance .85s .12s both ease-out; }
+.hero-last-front { z-index: 2; clip-path: inset(-10% -10% -12% 78%); pointer-events: none; text-shadow: 2px 4px 14px #0a142c80; animation-name: surname-entrance; }
+.hero-figure { position: absolute; z-index: 1; bottom: 0; left: 57%; width: min(51%, 43rem); height: 97%; margin: 0; overflow: hidden; pointer-events: none; animation: portrait-entrance .85s 160ms both ease-out; transform: translateX(-50%); }
 .portrait { display: block; position: absolute; left: 0; bottom: -7%; width: 100%; height: 107%; object-fit: contain; object-position: center bottom; }
 .portrait-gold { filter: grayscale(1) sepia(.82) contrast(1.16); opacity: 0; mask-image: radial-gradient(circle 9rem at var(--mask-x, 50%) var(--mask-y, 50%), black 55%, transparent 100%); transition: opacity .25s ease; }
 .is-tracking .portrait-gold { opacity: 1; }
-.hero-copy { position: relative; z-index: 2; padding: 3rem 0; animation: name-entrance .8s both ease-out; }
+.hero-copy { position: relative; z-index: 3; max-width: 21rem; padding: 0 0 2rem; animation: name-entrance .8s both ease-out; }
 .hero-copy .eyebrow { color: #e8cd95; }
-.hero-copy .hero-description { font-size: 1.05rem; margin: 1.6rem 0 1.35rem; }
+.hero-copy .hero-description { font-size: 1.05rem; margin: .85rem 0 1.1rem; }
 .hero-copy .button { background: #e8cd95; color: #101e34; }
 .hero-copy .button:hover { background: #f8e3b6; }
 .hero-caption { position: relative; z-index: 2; display: flex; justify-content: space-between; gap: 1rem; padding-block: 1rem; border-block: 1px solid #cfb88155; color: #f2e0bb; font-size: .875rem; font-weight: 600; }
 @keyframes name-entrance { from { opacity: 0; transform: translateY(.38em); clip-path: inset(0 0 100%); } to { opacity: 1; transform: translateY(0); clip-path: inset(0 -6% -.25em); } }
+@keyframes surname-entrance { from { opacity: 0; transform: translateY(.38em); } to { opacity: 1; transform: translateY(0); } }
 @keyframes portrait-entrance { from { opacity: 0; } to { opacity: 1; } }
 @media (max-width: 760px) {
-  .hero-stage { grid-template-columns: 1fr; min-height: auto; }
-  .hero h1 { font-size: clamp(4.3rem, 17vw, 8rem); }
-  .hero-figure { justify-self: center; width: min(100%, 27rem); height: clamp(19rem, 84vw, 31rem); }
-  .hero-copy { padding: 2.1rem 0 1.5rem; }
+  .hero-stage { --name-size: clamp(4.3rem, 17vw, 8rem); min-height: auto; padding-top: 2rem; }
+  .hero-first, .hero-last { position: relative; top: auto; left: auto; }
+  .hero-last-front { display: none; }
+  .hero-figure { position: relative; grid-row: 2; bottom: auto; left: auto; justify-self: end; width: min(87%, 27rem); height: clamp(19rem, 78vw, 29rem); margin-top: -1.4rem; transform: none; }
+  .hero-copy { grid-row: 3; max-width: none; padding: 1.25rem 0 1.5rem; border-top: 1px solid #cfb88155; }
 }
 .highlights { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem 2rem; margin-block: clamp(2rem, 5vw, 4rem); }
 .highlights div { border-top: 1px solid var(--line); padding-top: .85rem; }
