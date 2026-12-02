@@ -130,10 +130,9 @@ h1 em, h2 em { color: var(--gold); font-weight: 400; }
   .hero-figure { position: relative; grid-row: 2; bottom: auto; left: auto; justify-self: end; width: min(87%, 27rem); height: clamp(19rem, 78vw, 29rem); margin-top: -1.4rem; transform: none; }
   .hero-copy { grid-row: 3; max-width: none; padding: 1.25rem 0 1.5rem; border-top: 1px solid #cfb88155; }
 }
-.highlights { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem 2rem; margin-block: clamp(2rem, 5vw, 4rem); }
-.highlights div { border-top: 1px solid var(--line); padding-top: .85rem; }
-.highlights dt { font: clamp(2rem, 4vw, 3.2rem)/1 var(--serif); color: var(--gold); }
-.highlights dd { margin: .3rem 0 0; line-height: 1.45; }
+.highlights { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.1rem 2rem; margin-block: 0; padding-block: clamp(1.15rem, 2vw, 1.85rem); }
+.highlights dt { font: clamp(1.75rem, 2.45vw, 2.45rem)/1 var(--serif); color: #e8cd95; }
+.highlights dd { margin: .35rem 0 0; color: var(--paper); font-size: .9375rem; line-height: 1.45; }
 .section-space { padding-block: clamp(3.5rem, 8vw, 8rem); }
 .area-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: clamp(1.75rem, 4vw, 3rem); }
 .area-card {
@@ -176,7 +175,7 @@ h1 em, h2 em { color: var(--gold); font-weight: 400; }
 .area-card ul, .detail-list { padding-left: 1.2rem; line-height: 1.6; }
 .area-card li + li, .detail-list li + li { margin-top: .45rem; }
 .area-contact { align-self: end; justify-self: start; margin-top: 1rem; }
-.help-section { padding-bottom: clamp(2rem, 5vw, 4rem); }
+.help-section { padding-block: clamp(2.5rem, 5vw, 5rem) clamp(2rem, 5vw, 4rem); }
 .help-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15.5rem), 1fr)); gap: .85rem; margin-top: 2rem; }
 .help-card { display: grid; align-content: start; gap: .45rem; min-height: 6.75rem; padding: 1rem 1.15rem; border: 1px solid var(--line); border-radius: .7rem; text-decoration: none; transition: background .2s ease, border-color .2s ease; }
 .help-card small { color: var(--gold); font-weight: 700; }
@@ -203,12 +202,11 @@ h1 em, h2 em { color: var(--gold); font-weight: 400; }
 .credentials dt { color: var(--gold); font-weight: 700; }
 .credentials dd { margin: .3rem 0 0; line-height: 1.5; }
 .practice-list { align-self: center; }
-.practice-section { color: var(--paper); }
-.practice-section > .shell, .contact > .shell {
+.practice-section { background: var(--ink); color: var(--paper); }
+.contact > .shell {
   padding-inline: clamp(1.35rem, 5vw, 5rem);
   border-radius: clamp(1rem, 3vw, 2.5rem);
 }
-.practice-section > .shell { background: var(--ink); }
 .practice-section h2, .practice-section h2 em, .practice-section .eyebrow, .practice-section summary span { color: #e3c78c; }
 .practice-section details { border-color: #caa97555; }
 .practice-section summary { transition: color .2s ease; }
@@ -227,30 +225,23 @@ details p { margin: 0 1.5rem 1.25rem 0; }
 .contact { color: var(--paper); }
 .contact > .shell { background: #172842; }
 .hero { padding-bottom: clamp(3.4rem, 6.5vw, 7rem); clip-path: polygon(0 0, 100% 0, 100% 100%, 0 calc(100% - clamp(1.8rem, 4.5vw, 5.75rem))); }
-.practice-section > .shell, .contact > .shell {
+.contact > .shell {
   --edge-depth: clamp(.8rem, 2.7vw, 3rem);
   border-radius: 0;
   padding-top: calc(clamp(3.5rem, 8vw, 8rem) + var(--edge-depth));
 }
-.practice-section > .shell {
-  clip-path: polygon(0 var(--edge-depth), 100% 0, 100% calc(100% - var(--edge-depth)), 0 100%);
-  padding-bottom: calc(clamp(3.5rem, 8vw, 8rem) + var(--edge-depth));
+.practice-section {
+  --edge-depth: clamp(1.1rem, 3vw, 3rem);
+  clip-path: polygon(0 var(--edge-depth), 100% 0, 100% 100%, 0 100%);
+  padding-top: var(--edge-depth);
 }
 .contact > .shell { clip-path: polygon(0 0, 100% var(--edge-depth), 100% 100%, 0 100%); }
-.highlights {
-  position: relative;
-  margin-top: clamp(-1.5rem, -2vw, -.85rem);
-  padding: clamp(1rem, 3vw, 2.2rem);
-  border: 1px solid var(--line);
-  border-radius: 1rem;
-  background: var(--paper);
-}
-.highlights div { border-top: 0; padding-top: 0; }
-.about > .shell {
+.about:not(#sobre) > .shell {
   background: #f1eade;
   border-radius: clamp(1rem, 3vw, 2.5rem);
   padding-inline: clamp(1.35rem, 5vw, 5rem);
 }
+#sobre > .shell { padding-bottom: clamp(2.75rem, 5vw, 5rem); }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .about > .shell, .practice-section > .shell, .contact > .shell, main > .section-space > h2, main > .editorial > h2, #consultoria > .editorial-photo {
@@ -304,8 +295,7 @@ h2 { color: var(--gold); }
   nav { width: 100%; justify-content: space-between; }
   .nav-contact { padding: .45rem .75rem; }
   .hero-caption { flex-wrap: wrap; gap: .45rem; }
-  .highlights { grid-template-columns: 1fr; }
-  .highlights div { display: grid; grid-template-columns: 6rem 1fr; align-items: baseline; gap: .65rem; }
+  .highlights { gap: .9rem .65rem; }
   .footer { flex-direction: column; }
 }
 @media (prefers-reduced-motion: reduce) {
