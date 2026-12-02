@@ -1,3 +1,34 @@
+const menuToggle = document.querySelector(".menu-toggle");
+const navigation = document.getElementById("navegacao");
+menuToggle.hidden = false;
+
+function setMenuOpen(open) {
+  menuToggle.setAttribute("aria-expanded", String(open));
+}
+
+menuToggle.addEventListener("click", () => {
+  setMenuOpen(menuToggle.getAttribute("aria-expanded") === "false");
+});
+
+navigation.addEventListener("click", (event) => {
+  if (event.target.closest("a")) setMenuOpen(false);
+});
+
+menuToggle.closest("header").addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && menuToggle.getAttribute("aria-expanded") === "true") {
+    setMenuOpen(false);
+    menuToggle.focus();
+  }
+});
+
+if ("IntersectionObserver" in window) {
+  const fixedContact = document.querySelector(".whatsapp-fixed");
+  const heroObserver = new IntersectionObserver(([entry]) => {
+    fixedContact.classList.toggle("is-over-hero", entry.isIntersecting);
+  });
+  heroObserver.observe(document.querySelector(".hero"));
+}
+
 const pointerMotion = window.matchMedia(
   "(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)"
 );
