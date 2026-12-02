@@ -9,14 +9,6 @@ mobileMenu.addEventListener("keydown", (event) => {
   }
 });
 
-if ("IntersectionObserver" in window) {
-  const fixedContact = document.querySelector(".whatsapp-fixed");
-  const heroObserver = new IntersectionObserver(([entry]) => {
-    fixedContact.classList.toggle("is-over-hero", entry.isIntersecting);
-  });
-  heroObserver.observe(document.querySelector(".hero"));
-}
-
 const pointerMotion = window.matchMedia(
   "(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)"
 );
