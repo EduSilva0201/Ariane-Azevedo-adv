@@ -49,27 +49,25 @@ h1 em, h2 em { color: var(--gold); font-weight: 400; }
 }
 :is(.button, .nav-contact, .area-contact, .whatsapp-fixed, .hero-actions > a, .contact-links > a):active { transform: scale(.97); }
 .button { --button-base: #e8cd95; --button-fill: #f8e3b6; }
-@property --shiny-angle {
-  syntax: "<angle>";
-  inherits: false;
-  initial-value: 35deg;
-}
 .button.shiny-highlight {
   --button-text: #fff1d2;
-  border: 2px solid #bfa26d;
+  position: relative;
+  white-space: nowrap;
+  border: 1px solid #bfa26d;
   background: #142349;
-  background: linear-gradient(#1b2b49, #0b192f) padding-box,
-    conic-gradient(from var(--shiny-angle, 35deg), #bfa26d 0deg 18deg, #fff1c0 50deg, #d9ba7a 80deg, #8d7349 115deg 360deg) border-box;
-  border-color: transparent;
 }
-.button.shiny-highlight:is(:hover, :focus-visible, :active) { background-size: auto; border-color: #e8cd9580; }
+.button.shiny-highlight:is(:hover, :focus-visible, :active) { background: #1b304f; border-color: #bfa26d; }
+.button-trace { position: absolute; inset: -1px; width: calc(100% + 2px); height: calc(100% + 2px); overflow: visible; pointer-events: none; }
+.button-trace rect { x: 1px; y: 1px; width: calc(100% - 2px); height: calc(100% - 2px); fill: none; stroke: #fff0b5; stroke-width: 2.5; stroke-dasharray: 11 89; stroke-linecap: round; filter: drop-shadow(0 0 3px #ffc66d); }
 @media (prefers-reduced-motion: no-preference) {
-  .button.shiny-highlight:focus-visible { animation: shiny-border 2s linear 2; }
+  .button-trace rect { animation: border-intro 2.2s linear 2; }
+  .button.shiny-highlight:focus-visible .button-trace rect { animation: border-follow 1.65s linear infinite; }
   @media (hover: hover) {
-    .button.shiny-highlight:hover { animation: shiny-border 2s linear 2; }
+    .button.shiny-highlight:hover .button-trace rect { animation: border-follow 1.65s linear infinite; }
   }
 }
-@keyframes shiny-border { from { --shiny-angle: 35deg; } to { --shiny-angle: 395deg; } }
+@keyframes border-intro { to { stroke-dashoffset: -100; } }
+@keyframes border-follow { to { stroke-dashoffset: -100; } }
 .nav-contact { --button-border: #b69b68; --button-fill: #eadfc9; }
 .hero-actions > a:not(.button), .area-contact, .contact-links > a:not(.button) {
   --button-border: #b49b68;
@@ -228,7 +226,17 @@ details[open] summary span::after { transform: rotate(0); }
 details p { margin: 0 1.5rem 1.25rem 0; }
 .contact { color: var(--paper); }
 .contact > .shell { background: #172842; }
-.hero { padding-bottom: clamp(2.75rem, 6vw, 5rem); clip-path: polygon(0 0, 100% 0, 100% 100%, 0 calc(100% - clamp(1rem, 3.1vw, 3rem))); }
+.hero { padding-bottom: clamp(3.4rem, 6.5vw, 7rem); clip-path: polygon(0 0, 100% 0, 100% 100%, 0 calc(100% - clamp(1.8rem, 4.5vw, 5.75rem))); }
+.practice-section > .shell, .contact > .shell {
+  --edge-depth: clamp(.8rem, 2.7vw, 3rem);
+  border-radius: 0;
+  padding-top: calc(clamp(3.5rem, 8vw, 8rem) + var(--edge-depth));
+}
+.practice-section > .shell {
+  clip-path: polygon(0 var(--edge-depth), 100% 0, 100% calc(100% - var(--edge-depth)), 0 100%);
+  padding-bottom: calc(clamp(3.5rem, 8vw, 8rem) + var(--edge-depth));
+}
+.contact > .shell { clip-path: polygon(0 0, 100% var(--edge-depth), 100% 100%, 0 100%); }
 .highlights {
   position: relative;
   margin-top: clamp(-1.5rem, -2vw, -.85rem);
