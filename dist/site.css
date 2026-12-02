@@ -69,12 +69,23 @@ h2 em { color: inherit; font-style: normal; font-weight: inherit; }
   --button-fill: #35445c;
   --button-text: #f7e0b2;
 }
-.hero { background: radial-gradient(ellipse at 76% 32%, #233650 0, transparent 58%), linear-gradient(125deg,#0c1b30,#0b192f 68%); color: var(--paper); overflow: hidden; --hero-ease: cubic-bezier(.22,.72,.23,1); }
+.hero {
+  background: radial-gradient(ellipse at 75% 31%, #476581 0%, #2e4966 23%, transparent 66%),
+    linear-gradient(115deg, #091426 12%, #10243a 53%, #162d46);
+  color: var(--paper);
+  overflow: hidden;
+  --hero-ease: cubic-bezier(.22,.72,.23,1);
+}
 .hero-stage { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .85fr); align-items: center; gap: clamp(2rem, 6vw, 7rem); padding-block: clamp(3rem, 6vw, 6rem); }
-.hero-stage::before { content: ""; position: absolute; z-index: -1; inset: 0 0 0 52%; background: repeating-linear-gradient(90deg, #d7bb7b20 0 1px, transparent 1px 4.5rem); mask-image: radial-gradient(ellipse, black, transparent 72%); pointer-events: none; }
+.hero-stage::before {
+  content: ""; position: absolute; z-index: -1; inset: 0 -4rem 0 45%;
+  background: repeating-linear-gradient(112deg, #e1c48a42 0 1px, transparent 1px 4.7rem);
+  mask-image: radial-gradient(ellipse at 75% 42%, black, transparent 76%);
+  pointer-events: none;
+}
 .hero h1 { color: #e8cd95; font: 500 clamp(3.2rem, 6.9vw, 7rem)/.94 "Cormorant Garamond", Georgia, serif; letter-spacing: -.035em; }
 .hero-brand { margin: .95rem 0 1.7rem; color: #f1dfbb; font-weight: 600; font-size: clamp(1.14rem, 2vw, 1.7rem); }
-.hero-figure { margin: 0; width: min(100%, 34rem); justify-self: center; padding: .45rem; align-self: center; border: 1px solid #d6b77869; animation: copy-entrance .8s .13s var(--hero-ease) both; }
+.hero-figure { margin: 0; width: min(100%, 34rem); justify-self: center; padding: .45rem; align-self: center; border: 1px solid #d6b77890; background: #0b192f35; box-shadow: 1rem 1.5rem 3rem #06132365; animation: copy-entrance .8s .13s var(--hero-ease) both; }
 .portrait { display: block; width: 100%; height: auto; aspect-ratio: 4 / 4.45; object-fit: cover; object-position: center 76%; }
 .hero-copy { max-width: 39rem; animation: copy-entrance .68s var(--hero-ease) both; }
 .hero-copy:focus-within > * { animation: none; }
@@ -172,7 +183,9 @@ h2 em { color: inherit; font-style: normal; font-weight: inherit; }
 #oab .oab-role strong { color: var(--gold); font-size: 1.25rem; }
 #oab .camara-photo img { aspect-ratio: 4 / 4.6; object-fit: cover; object-position: center 57%; }
 #perguntas { max-width: 62rem; }
-#perguntas .practice-list { margin-top: 1.4rem; }
+#perguntas .practice-list { display: grid; gap: .6rem; margin-top: 1.4rem; }
+#perguntas details { border: 1px solid var(--line); border-radius: .6rem; padding-inline: clamp(1rem, 2.5vw, 1.6rem); background: #fffdf8; }
+#perguntas details[open] { border-color: #ae905a; }
 #perguntas summary { font-size: 1.06rem; }
 #perguntas details p { max-width: 68ch; }
 .credentials { display: grid; gap: 1rem; margin: 2rem 0 0; }
@@ -284,6 +297,8 @@ h2 { color: var(--gold); }
   .header .brand small { font-size: .7rem; }
   .header .monogram { width: 2.65rem; }
   .hero-stage { grid-template-columns: minmax(0, 1fr); gap: 1.45rem; padding-block: 2.15rem 1.2rem; }
+  .hero { background: radial-gradient(ellipse at 83% 48%, #344e68, transparent 62%), linear-gradient(148deg, #091426, #152c44); }
+  .hero-stage::before { inset-inline: 24% 0; }
   .hero h1 { font-size: clamp(2.9rem, 11vw, 4.5rem); }
   .hero-brand { margin: .55rem 0 1rem; }
   .hero-figure { width: min(100%, 26rem); }
