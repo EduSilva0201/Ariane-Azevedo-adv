@@ -1,33 +1,17 @@
 const mobileMenu = document.querySelector(".mobile-menu");
+const menuSummary = mobileMenu.querySelector("summary");
+
 mobileMenu.addEventListener("click", (event) => {
   if (event.target.closest("a")) mobileMenu.open = false;
 });
+
 mobileMenu.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && mobileMenu.open) {
     mobileMenu.open = false;
-    mobileMenu.querySelector("summary").focus();
+    menuSummary.focus();
   }
 });
 
-const pointerMotion = window.matchMedia(
-  "(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)"
-);
-
-for (const card of document.querySelectorAll(".area-card")) {
-  card.addEventListener("pointermove", (event) => {
-    if (!pointerMotion.matches || event.pointerType === "touch") return;
-
-    const bounds = card.getBoundingClientRect();
-    const x = Math.min(1, Math.max(0, (event.clientX - bounds.left) / bounds.width));
-    const y = Math.min(1, Math.max(0, (event.clientY - bounds.top) / bounds.height));
-    card.style.setProperty("--card-x", `${x * 100}%`);
-    card.style.setProperty("--card-y", `${y * 100}%`);
-    card.style.setProperty("--card-tilt-x", `${(0.5 - y) * 10}deg`);
-    card.style.setProperty("--card-tilt-y", `${(x - 0.5) * 10}deg`);
-  });
-
-  card.addEventListener("pointerleave", () => {
-    card.style.removeProperty("--card-tilt-x");
-    card.style.removeProperty("--card-tilt-y");
-  });
-}
+document.addEventListener("click", (event) => {
+  if (mobileMenu.open && !mobileMenu.contains(event.target)) mobileMenu.open = false;
+});
