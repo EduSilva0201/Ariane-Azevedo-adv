@@ -60,10 +60,10 @@ h1 em, h2 em { color: var(--gold); font-weight: 400; }
 .button-trace { position: absolute; inset: -1px; width: calc(100% + 2px); height: calc(100% + 2px); overflow: visible; pointer-events: none; }
 .button-trace rect { x: 1px; y: 1px; width: calc(100% - 2px); height: calc(100% - 2px); fill: none; stroke: #fff0b5; stroke-width: 2.5; stroke-dasharray: 11 89; stroke-linecap: round; filter: drop-shadow(0 0 3px #ffc66d); }
 @media (prefers-reduced-motion: no-preference) {
-  .button-trace rect { animation: border-intro 2.2s linear 2; }
-  .button.shiny-highlight:focus-visible .button-trace rect { animation: border-follow 1.65s linear infinite; }
+  .button-trace rect { animation: border-intro 4.8s linear; }
+  .button.shiny-highlight:focus-visible .button-trace rect { animation: border-follow 4.8s linear infinite; }
   @media (hover: hover) {
-    .button.shiny-highlight:hover .button-trace rect { animation: border-follow 1.65s linear infinite; }
+    .button.shiny-highlight:hover .button-trace rect { animation: border-follow 4.8s linear infinite; }
   }
 }
 @keyframes border-intro { to { stroke-dashoffset: -100; } }
