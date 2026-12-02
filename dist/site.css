@@ -49,6 +49,27 @@ h1 em, h2 em { color: var(--gold); font-weight: 400; }
 }
 :is(.button, .nav-contact, .area-contact, .whatsapp-fixed, .hero-actions > a, .contact-links > a):active { transform: scale(.97); }
 .button { --button-base: #e8cd95; --button-fill: #f8e3b6; }
+@property --shiny-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 35deg;
+}
+.button.shiny-highlight {
+  --button-text: #fff1d2;
+  border: 2px solid #bfa26d;
+  background: #142349;
+  background: linear-gradient(#1b2b49, #0b192f) padding-box,
+    conic-gradient(from var(--shiny-angle, 35deg), #bfa26d 0deg 18deg, #fff1c0 50deg, #d9ba7a 80deg, #8d7349 115deg 360deg) border-box;
+  border-color: transparent;
+}
+.button.shiny-highlight:is(:hover, :focus-visible, :active) { background-size: auto; border-color: #e8cd9580; }
+@media (prefers-reduced-motion: no-preference) {
+  .button.shiny-highlight:focus-visible { animation: shiny-border 2s linear 2; }
+  @media (hover: hover) {
+    .button.shiny-highlight:hover { animation: shiny-border 2s linear 2; }
+  }
+}
+@keyframes shiny-border { from { --shiny-angle: 35deg; } to { --shiny-angle: 395deg; } }
 .nav-contact { --button-border: #b69b68; --button-fill: #eadfc9; }
 .hero-actions > a:not(.button), .area-contact, .contact-links > a:not(.button) {
   --button-border: #b49b68;
