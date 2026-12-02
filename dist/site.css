@@ -76,7 +76,7 @@ h2 em { color: inherit; font-style: normal; font-weight: inherit; }
   overflow: hidden;
   --hero-ease: cubic-bezier(.22,.72,.23,1);
 }
-.hero-stage { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .85fr); align-items: center; gap: clamp(2rem, 6vw, 7rem); padding-block: clamp(3rem, 6vw, 6rem); }
+.hero-stage { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: center; gap: clamp(2rem, 4vw, 5rem); padding-block: clamp(3rem, 6vw, 6rem); }
 .hero-stage::before {
   content: ""; position: absolute; z-index: -1; inset: 0 -4rem 0 45%;
   background: repeating-linear-gradient(112deg, #e1c48a42 0 1px, transparent 1px 4.7rem);
@@ -85,8 +85,8 @@ h2 em { color: inherit; font-style: normal; font-weight: inherit; }
 }
 .hero h1 { color: #e8cd95; font: 500 clamp(3.2rem, 6.9vw, 7rem)/.94 "Cormorant Garamond", Georgia, serif; letter-spacing: -.035em; }
 .hero-brand { margin: .95rem 0 1.7rem; color: #f1dfbb; font-weight: 600; font-size: clamp(1.14rem, 2vw, 1.7rem); }
-.hero-figure { margin: 0; width: min(100%, 34rem); justify-self: center; padding: .45rem; align-self: center; border: 1px solid #d6b77890; background: #0b192f35; box-shadow: 1rem 1.5rem 3rem #06132365; animation: copy-entrance .8s .13s var(--hero-ease) both; }
-.portrait { display: block; width: 100%; height: auto; aspect-ratio: 4 / 4.45; object-fit: cover; object-position: center 76%; }
+.hero-figure { margin: 0; width: min(100%, 52rem); justify-self: center; padding: .45rem; align-self: center; border: 1px solid #d6b77890; background: #0b192f35; box-shadow: 1rem 1.5rem 3rem #06132365; animation: copy-entrance .8s .13s var(--hero-ease) both; }
+.portrait { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; object-position: 44% 40%; }
 .hero-copy { max-width: 39rem; animation: copy-entrance .68s var(--hero-ease) both; }
 .hero-copy:focus-within > * { animation: none; }
 .hero-copy .hero-description { font-size: clamp(1.05rem, 1.6vw, 1.25rem); max-width: 32rem; margin: 0 0 .75rem; }
@@ -162,6 +162,8 @@ h2 em { color: inherit; font-style: normal; font-weight: inherit; }
 .editorial-photo figcaption { margin-top: .65rem; font-size: .875rem; color: var(--gold); }
 .camara-photo { justify-self: end; }
 .consultoria-photo img { aspect-ratio: 5 / 6; object-fit: cover; object-position: center 58%; }
+.atendimento-photo { margin-top: 1.4rem; }
+.atendimento-photo img { aspect-ratio: 5 / 4; object-fit: cover; object-position: 50% 38%; }
 .privacy { max-width: 44rem; }
 .privacy h1 { font-size: clamp(3rem, 7vw, 5rem); color: var(--gold); }
 .editorial { display: grid; grid-template-columns: .7fr 1fr; gap: 2rem clamp(1.5rem, 4vw, 4rem); padding-block: clamp(3.5rem, 5.5vw, 6rem); }
@@ -301,8 +303,8 @@ h2 { color: var(--gold); }
   .hero-stage::before { inset-inline: 24% 0; }
   .hero h1 { font-size: clamp(2.9rem, 11vw, 4.5rem); }
   .hero-brand { margin: .55rem 0 1rem; }
-  .hero-figure { width: min(100%, 26rem); }
-  .portrait { aspect-ratio: 5 / 4; }
+  .hero-figure { width: min(100%, 34rem); }
+  .portrait { aspect-ratio: 4 / 3; }
   .hero-copy .hero-description { margin: .6rem 0 .7rem; }
   .hero-intro { margin-bottom: .85rem; }
   .hero-actions { display: grid; gap: .6rem; }
