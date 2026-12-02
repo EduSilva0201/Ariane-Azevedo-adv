@@ -155,6 +155,7 @@ h2 em { color: inherit; font-style: normal; font-weight: inherit; }
 .editorial .steps p:not(.eyebrow) { margin: .25rem 0 0; font-size: 1rem; }
 .section-note { margin-top: 1.5rem; }
 .profile-photo { margin: 0; align-self: center; width: 100%; background: #23354e; aspect-ratio: 5 / 6; overflow: hidden; }
+.profile-photo, .editorial-photo img { border-radius: 1rem; box-shadow: 0 .65rem 1.75rem #0b192f20; }
 .profile-photo img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: center 63%; }
 .photo-editorial { align-items: center; }
 .editorial-photo { margin: 0; width: min(100%, 29rem); }
