@@ -5,7 +5,7 @@ export default function Hero() {
     <section className="hero" id="inicio" aria-labelledby="nome">
       <div className="hero-stage">
         <div className="hero-copy">
-          <h1 id="nome">Ariane <em>Pastana</em></h1>
+          <h1 id="nome">Ariane <span>Pastana</span></h1>
           <p className="hero-brand">Advocacia e Consultoria Jurídica</p>
           <p className="hero-description">Orientação jurídica para quem precisa lidar com o INSS, resolver questões de família ou defender seus direitos.</p>
           <div className="hero-actions">
