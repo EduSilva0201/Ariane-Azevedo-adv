@@ -1,0 +1,13 @@
+{
+    "@context": "https://schema.org",
+    "@type": "LegalService",
+    "name": "Ariane Azevedo Advocacia e Consultoria Jurídica",
+    "description": "Advocacia contenciosa, consultoria jurídica e defesa de direitos fundamentais.",
+    "telephone": "+55 21 99286-1940",
+    "sameAs": ["https://www.instagram.com/arianeazevedo.adv/"],
+    "areaServed": [
+      {"@type": "City", "name": "Goiânia"},
+      {"@type": "City", "name": "Brasília"},
+      {"@type": "Country", "name": "Brasil"}
+    ]
+  }
