@@ -64,7 +64,7 @@ h2 em { color: inherit; font-style: normal; font-weight: inherit; }
 }
 @keyframes border-follow { to { stroke-dashoffset: -100; } }
 .nav-contact { --button-border: #b69b68; --button-fill: #eadfc9; }
-.hero-actions > a:not(.button), .area-contact, .contact-links > a:not(.button) {
+.area-contact, .contact-links > a:not(.button) {
   --button-border: #b49b68;
   --button-fill: #35445c;
   --button-text: #f7e0b2;
@@ -134,7 +134,7 @@ h2 em { color: inherit; font-style: normal; font-weight: inherit; }
 .area-card p { margin: .8rem 0 0; }
 .area-card { grid-template-rows: auto auto auto auto 1fr; }
 .area-card h3 { font-family: "Cormorant Garamond", var(--serif); font-weight: 600; }
-.area-card .area-question { font-weight: 600; }
+
 .area-card details { margin-top: 1rem; border-color: #b49b684d; }
 .area-card summary { min-height: 3.75rem; font-size: 1rem; }
 .area-card summary span { color: #e8cd95; }
@@ -330,4 +330,40 @@ h2 { color: var(--gold); }
 
   *, *::before, *::after { transition: none !important; animation: none !important; }
   :is(.button, .nav-contact, .area-contact, .hero-actions > a, .contact-links > a):active { transform: none; }
+}
+
+.hero-actions > a:not(.button) {
+  --button-text: #f7e0b2;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding-inline: .25rem;
+  text-decoration: underline;
+  text-underline-offset: .3em;
+  justify-self: center;
+}
+@media (max-width: 760px) {
+  .help-grid { grid-template-columns: 1fr; gap: 0; border-top: 1px solid var(--line); }
+  .help-card {
+    grid-template-columns: 1.5rem minmax(0, 1fr) .6rem;
+    grid-template-areas: "icon label arrow" "icon question arrow";
+    gap: .2rem .85rem;
+    padding: .85rem .25rem;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    border-radius: 0;
+    background: transparent;
+  }
+  .help-card .help-icon { grid-area: icon; }
+  .help-card small { grid-area: label; }
+  .help-card span { grid-area: question; }
+  .help-card::after {
+    content: "";
+    grid-area: arrow;
+    width: .45rem;
+    height: .45rem;
+    border: solid var(--gold);
+    border-width: 1px 1px 0 0;
+    transform: rotate(45deg);
+  }
 }
