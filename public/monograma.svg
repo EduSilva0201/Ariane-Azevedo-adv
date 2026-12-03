@@ -1,4 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 406 245">
-  <defs><linearGradient id="gold" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#825621"/><stop offset=".52" stop-color="#d9b76d"/><stop offset="1" stop-color="#946729"/></linearGradient></defs>
-  <path fill="url(#gold)" d="M6 239c34-57 93-119 147-121 41-2 63 43 94 115h-9c-22-52-46-109-84-107-47 1-108 55-148 113Zm100-104L178 7l101 202c9 18 20 26 39 27h-64c-19-49-39-88-64-108l-27-80-49 82Zm22 101c16-2 22-10 29-22l39-63c4 4 8 10 11 16l-41 69Zm99-140 49-89 103 204c8 17 16 22 24 25v4c-10-3-19-4-30-4h-59c11 0 21-1 33-4l-40-85c-23 9-41 11-61-2l-4-8c22 14 40 13 62 4l-40-91-32 52Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="450 220 345 208">
+  <defs>
+    <linearGradient id="gold" x1="0%" y1="10%" x2="80%" y2="100%">
+      <stop stop-color="#926321"/>
+      <stop offset=".5" stop-color="#d6aa5d"/>
+      <stop offset="1" stop-color="#9b702d"/>
+    </linearGradient>
+  </defs>
+  <g fill="url(#gold)">
+    <path d="M571 325 611 225l46 98-16-1-37-75-30 77zm-9 18 5-2-22 57c-6 14 1 21 19 22v2h-55v-2c16-2 24-10 30-24zm84-7 17 2 32 65c7 13 14 16 27 17v2h-72v-2c18-1 24-6 17-20z"/>
+    <path d="M659 230h57c45 0 74 22 74 57 0 35-29 56-66 56-7 0-20-1-31-3v43l-14-28v-18l14 2c12 1 20 1 31 1 30 0 50-19 50-53 0-34-21-54-58-54h-23v99l-14-2v-85c0-9-6-12-20-14z"/>
+    <path d="M457 421c29-53 81-92 148-97 41-3 77 11 116 16v3c-41-3-78-16-116-13-65 5-117 39-148 91z"/>
+  </g>
 </svg>

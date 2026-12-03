@@ -1,4 +1,4 @@
-﻿.hero {
+.hero {
   background: #0b192f;
   padding-bottom: clamp(1rem, 3vw, 3rem);
   clip-path: none;
@@ -41,6 +41,18 @@
 .hero h1 em { display: block; color: #f1dfbb; font-weight: 500; }
 .hero-brand { margin-block: 1.4rem .85rem; }
 .hero-copy .hero-description { max-width: 36ch; margin-bottom: 1.35rem; }
+.hero-contact {
+  --action-border: #e8cd95;
+  --action-text: var(--ink);
+  --action-hover: #f1dfbb;
+  min-height: 3.25rem;
+  gap: .75rem;
+  padding-inline: 1.25rem;
+  background-color: #e8cd95;
+}
+.hero-contact svg { flex: none; }
+.hero-contact:focus-visible { outline-color: #f1dfbb; }
+.hero-contact:active { --action-hover: #d9ba7b; }
 @media (max-width: 760px) {
   .hero-stage {
     display: flex;
@@ -68,5 +80,4 @@
   .hero h1 { font-size: clamp(2.85rem, 12vw, 5.5rem); }
   .hero h1 em { display: inline; }
   .hero-brand { margin-block: .8rem .6rem; }
-  .hero-actions { gap: 0; }
 }

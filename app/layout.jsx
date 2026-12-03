@@ -1,12 +1,12 @@
 import "./style.css";
 import "./hero.css";
 import escritorio from "../lib/escritorio.json";
-export const metadata = {title: "Ariane Azevedo Advocacia e Consultoria Jurídica | Goiânia e Brasília", icons: "/monograma.svg"};
+export const metadata = {title: "Ariane Pastana Advocacia e Consultoria Jurídica | Goiânia e Brasília", icons: "/monograma.svg"};
 export default function Layout({ children }) {
   return <html lang="pt-BR"><head>
-<meta name="description" content="Ariane Azevedo, advogada OAB/GO 75.192. Advocacia e consultoria jurídica em Goiânia, Brasília e online. INSS, BPC/LOAS, fraudes bancárias, família e defesa criminal." />
+<meta name="description" content="Ariane Pastana, advogada OAB/GO 75.192. Advocacia e consultoria jurídica em Goiânia, Brasília e online. INSS, BPC/LOAS, fraudes bancárias, família e defesa criminal." />
   <meta name="theme-color" content="#0b192f" />
-  <meta property="og:title" content="Ariane Azevedo Advocacia e Consultoria Jurídica" />
+  <meta property="og:title" content="Ariane Pastana Advocacia e Consultoria Jurídica" />
   <meta property="og:description" content="Advocacia contenciosa, consultoria jurídica e direitos fundamentais. Atendimento em Goiânia, Brasília e online." />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="pt_BR" />

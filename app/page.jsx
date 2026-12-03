@@ -2,6 +2,14 @@ import Navigation from "./navigation";
 import Hero from "./hero";
 import Script from "next/script";
 
+function WhatsAppIcon({ size = 24 }) {
+  return (
+    <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="currentColor" width={size} height={size}>
+      <path d="M17.47 14.38c-.3-.15-1.76-.87-2.04-.97-.27-.1-.47-.15-.67.15-.19.3-.76.96-.94 1.16-.17.2-.34.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.76-1.66-2.06-.18-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51l-.57-.01c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35zM12.05 2a9.9 9.9 0 0 0-8.57 14.86L2.08 22l5.27-1.38A9.9 9.9 0 1 0 12.05 2zm0 18.14a8.22 8.22 0 0 1-4.2-1.15l-.3-.18-3.13.82.84-3.05-.2-.31a8.25 8.25 0 1 1 6.99 3.87z" />
+    </svg>
+  );
+}
+
 export default function Home() {
   return (
     <>
@@ -32,8 +40,8 @@ export default function Home() {
           <details><summary>Serviços e orientações <span aria-hidden="true"></span></summary>
             <ul><li>BPC/LOAS para idosos e pessoas com deficiência, inclusive autismo, conforme requisitos</li><li>Salário-maternidade para gestantes e mães, conforme requisitos</li><li>Auxílio por incapacidade temporária e restabelecimento</li><li>Auxílio-acidente para quem ficou com sequelas que reduzem a capacidade de trabalho</li><li>Aposentadorias e benefício por incapacidade permanente</li><li>Benefícios negados, suspensos ou cessados, recursos e perícias</li><li>Habilitação de familiares para receber valores devidos a segurado falecido, quando cabível</li></ul>
             <p>O diagnóstico, por si só, não garante o benefício. Cada situação exige análise dos critérios legais e dos documentos médicos.</p>
+            <a className="area-contact" href="https://wa.me/5521992861940?text=Ol%C3%A1!%20Gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20atendimento%20jur%C3%ADdico%20na%20%C3%A1rea%20de%20previdenci%C3%A1rio%20e%20assistencial.">Conversar sobre esta área</a>
           </details>
-          <a className="area-contact" href="https://wa.me/5521992861940?text=Ol%C3%A1!%20Gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20atendimento%20jur%C3%ADdico%20na%20%C3%A1rea%20de%20previdenci%C3%A1rio%20e%20assistencial.">Fale pelo WhatsApp</a>
         </article>
         <article className="area-card" id="consumidor">
           <h3>Consumidor e fraudes bancárias</h3>
@@ -41,8 +49,8 @@ export default function Home() {
           <details><summary>Serviços e orientações <span aria-hidden="true"></span></summary>
             <ul><li>Golpes via Pix, aplicativos e plataformas digitais</li><li>Empréstimos não contratados e consignados indevidos</li><li>Descontos, cobranças e negativação indevida</li><li>Problemas com compras, entregas, faculdades e prestação de serviços</li><li>Restituição e danos materiais ou morais, quando cabíveis</li><li>Acordos, recursos e cumprimento de sentença</li></ul>
             <p>A recuperação de valores depende das provas e das circunstâncias de cada caso.</p>
+            <a className="area-contact" href="https://wa.me/5521992861940?text=Ol%C3%A1!%20Gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20atendimento%20jur%C3%ADdico%20na%20%C3%A1rea%20de%20consumidor%20e%20fraudes%20banc%C3%A1rias.">Conversar sobre esta área</a>
           </details>
-          <a className="area-contact" href="https://wa.me/5521992861940?text=Ol%C3%A1!%20Gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20atendimento%20jur%C3%ADdico%20na%20%C3%A1rea%20de%20consumidor%20e%20fraudes%20banc%C3%A1rias.">Fale pelo WhatsApp</a>
         </article>
         <article className="area-card" id="familia">
           <h3>Família</h3>
@@ -50,8 +58,8 @@ export default function Home() {
           <details><summary>Serviços e orientações <span aria-hidden="true"></span></summary>
             <ul><li>Divórcio consensual ou litigioso</li><li>Pensão alimentícia, fixação, revisão e cobrança</li><li>Guarda, convivência familiar e regulamentação de visitas</li><li>Reconhecimento e investigação de paternidade</li><li>Alienação parental</li><li>Acordos familiares e medidas urgentes, quando cabíveis</li></ul>
             <p>A revisão da pensão depende de mudança nas necessidades de quem recebe ou nas possibilidades de quem paga.</p>
+            <a className="area-contact" href="https://wa.me/5521992861940?text=Ol%C3%A1!%20Gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20atendimento%20jur%C3%ADdico%20na%20%C3%A1rea%20de%20fam%C3%ADlia.">Conversar sobre esta área</a>
           </details>
-          <a className="area-contact" href="https://wa.me/5521992861940?text=Ol%C3%A1!%20Gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20atendimento%20jur%C3%ADdico%20na%20%C3%A1rea%20de%20fam%C3%ADlia.">Fale pelo WhatsApp</a>
         </article>
         <article className="area-card" id="civil">
           <h3>Civil e patrimonial</h3>
@@ -59,8 +67,8 @@ export default function Home() {
           <details><summary>Serviços e orientações <span aria-hidden="true"></span></summary>
             <ul><li>Contratos, notificações e cobranças</li><li>Responsabilidade civil e indenizações</li><li>Defesa em execução e cumprimento de sentença, inclusive arbitral</li><li>Impenhorabilidade do bem de família e defesa da moradia</li><li>Pesquisa patrimonial por meios judiciais</li><li>Juizados Especiais Cíveis e negociação de acordos</li></ul>
             <p>A proteção do imóvel depende das circunstâncias do caso e das exceções previstas em lei.</p>
+            <a className="area-contact" href="https://wa.me/5521992861940?text=Ol%C3%A1!%20Gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20atendimento%20jur%C3%ADdico%20na%20%C3%A1rea%20de%20civil%20e%20patrimonial.">Conversar sobre esta área</a>
           </details>
-          <a className="area-contact" href="https://wa.me/5521992861940?text=Ol%C3%A1!%20Gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20atendimento%20jur%C3%ADdico%20na%20%C3%A1rea%20de%20civil%20e%20patrimonial.">Fale pelo WhatsApp</a>
         </article>
         <article className="area-card" id="criminal">
           <h3>Criminal, militar e execução penal</h3>
@@ -68,8 +76,8 @@ export default function Home() {
           <details><summary>Serviços e orientações <span aria-hidden="true"></span></summary>
             <ul><li>Análise de processos, provas e decisões</li><li>Habeas corpus, recursos, memoriais e revisão criminal</li><li>Dosimetria, nulidades e garantias processuais</li><li>Defesa em processos perante a Justiça Militar</li><li>Cálculo da pena, progressão de regime, remição e parcelamento de multa</li><li>Direitos das pessoas privadas de liberdade, visitas e orientação aos familiares</li></ul>
             <p>Os benefícios na execução da pena dependem dos requisitos legais e da situação processual.</p>
+            <a className="area-contact" href="https://wa.me/5521992861940?text=Ol%C3%A1!%20Gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20atendimento%20jur%C3%ADdico%20na%20%C3%A1rea%20de%20criminal%2C%20militar%20e%20execu%C3%A7%C3%A3o%20penal.">Conversar sobre esta área</a>
           </details>
-          <a className="area-contact" href="https://wa.me/5521992861940?text=Ol%C3%A1!%20Gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20atendimento%20jur%C3%ADdico%20na%20%C3%A1rea%20de%20criminal%2C%20militar%20e%20execu%C3%A7%C3%A3o%20penal.">Fale pelo WhatsApp</a>
         </article>
         <article className="area-card" id="trabalhista">
           <h3>Trabalhista</h3>
@@ -77,16 +85,16 @@ export default function Home() {
           <details><summary>Serviços e orientações <span aria-hidden="true"></span></summary>
             <ul><li>Jornada de trabalho, horário especial e redução de jornada</li><li>Requerimentos administrativos ao empregador</li><li>Verbas rescisórias e direitos na demissão</li><li>Análise de documentos e cálculo inicial de direitos</li><li>Ações trabalhistas e acordos</li></ul>
             <p>Muitas questões podem ser resolvidas por pedido administrativo, sem necessidade de processo. Cada caso exige análise individual.</p>
+            <a className="area-contact" href="https://wa.me/5521992861940?text=Ol%C3%A1!%20Gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20atendimento%20jur%C3%ADdico%20na%20%C3%A1rea%20de%20trabalhista.">Conversar sobre esta área</a>
           </details>
-          <a className="area-contact" href="https://wa.me/5521992861940?text=Ol%C3%A1!%20Gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20atendimento%20jur%C3%ADdico%20na%20%C3%A1rea%20de%20trabalhista.">Fale pelo WhatsApp</a>
         </article>
       </div>
     </section>
     <section className="about" id="sobre" aria-labelledby="sobre-titulo">
       <div className="shell editorial">
-        <figure className="profile-photo"><img src="/retratos/ariane-perfil-em-pe.jpg" alt="Ariane Azevedo em pé, de blazer escuro, em um ambiente com iluminação quente" width="800" height="1422" loading="lazy" decoding="async" /></figure>
+        <figure className="profile-photo"><img src="/retratos/ariane-perfil-em-pe.jpg" alt="Ariane Pastana em pé, de blazer escuro, em um ambiente com iluminação quente" width="800" height="1422" loading="lazy" decoding="async" /></figure>
         <div>
-          <h2 id="sobre-titulo">Conheça a <em>Dra. Ariane Azevedo.</em></h2>
+          <h2 id="sobre-titulo">Conheça a <em>Dra. Ariane Pastana.</em></h2>
           <p>Sou Ariane Valéria de Amorim Pastana de Azevedo, advogada inscrita na OAB/GO sob o nº 75.192, graduada em Direito pela Universidade Salgado de Oliveira e com MBA em Gestão Empresarial pela Fundação Getulio Vargas (FGV).</p>
           <p>Minha atuação reúne advocacia contenciosa e consultiva, com experiência em demandas previdenciárias, consumeristas, familiares, cíveis, trabalhistas, criminais e militares. Tenho experiência jurídica perante o Supremo Tribunal Federal (STF), o Superior Tribunal Militar (STM) e a Comissão Interamericana de Direitos Humanos (CIDH), além da atuação na Justiça Estadual e Federal.</p>
           <p>Exerço a função de Secretária-Geral da Comissão Especial de Ação Social e Cidadania da OAB/GO. Minha formação em gestão e os períodos de estudo nos Estados Unidos e na Espanha ampliam minha visão profissional e o cuidado com cada atendimento.</p>
@@ -124,14 +132,14 @@ export default function Home() {
           <p>Atua em iniciativas de responsabilidade social, cidadania e acesso à justiça.</p>
         </div>
         <figure className="editorial-photo camara-photo">
-          <img src="/retratos/ariane-camara-goiania.jpg" alt="Ariane Azevedo em frente à Câmara Municipal de Goiânia" width="800" height="1066" loading="lazy" decoding="async" />
+          <img src="/retratos/ariane-camara-goiania.jpg" alt="Ariane Pastana em frente à Câmara Municipal de Goiânia" width="800" height="1066" loading="lazy" decoding="async" />
           <figcaption>Câmara Municipal de Goiânia</figcaption>
         </figure>
       </div>
     </section>
     <section className="shell editorial photo-editorial" id="consultoria" aria-labelledby="consultoria-titulo">
       <figure className="editorial-photo consultoria-photo">
-        <img src="/retratos/ariane-consultoria-tablet.jpg" alt="Ariane Azevedo sentada com um tablet" width="800" height="1000" loading="lazy" decoding="async" />
+        <img src="/retratos/ariane-consultoria-tablet.jpg" alt="Ariane Pastana sentada com um tablet" width="800" height="1000" loading="lazy" decoding="async" />
       </figure>
       <div>
         <h2 id="consultoria-titulo">Consultoria <em>jurídica.</em></h2>
@@ -146,7 +154,7 @@ export default function Home() {
         <div>
           <h2 id="atendimento-titulo">Como funciona <em>o atendimento.</em></h2>
           <figure className="editorial-photo atendimento-photo">
-            <img src="/retratos/ariane-atendimento.jpg" alt="Ariane Azevedo à mesa com um notebook" width="720" height="941" loading="lazy" decoding="async" />
+            <img src="/retratos/ariane-atendimento.jpg" alt="Ariane Pastana à mesa com um notebook" width="720" height="941" loading="lazy" decoding="async" />
           </figure>
         </div>
         <ol className="steps"><li><strong>Primeiro contato</strong><p>Você conta brevemente qual é sua dúvida pelo WhatsApp.</p></li><li><strong>Consulta</strong><p>Análise da situação e dos documentos necessários.</p></li><li><strong>Orientação</strong><p>Explicação das alternativas, dos riscos e dos próximos passos.</p></li><li><strong>Contratação</strong><p>Formalização dos serviços e dos honorários em contrato.</p></li><li><strong>Acompanhamento</strong><p>Comunicação sobre os atos relevantes da demanda contratada.</p></li></ol>
@@ -173,15 +181,42 @@ export default function Home() {
           <p className="locations">Atendimento em <a href="https://www.google.com/maps/search/?api=1&amp;query=Goi%C3%A2nia%2C%20GO">Goiânia/GO</a>, <a href="https://www.google.com/maps/search/?api=1&amp;query=Bras%C3%ADlia%2C%20DF">Brasília/DF</a> e online em todo o Brasil.</p>
         </div>
         <div className="contact-links">
-          <a className="button shiny-highlight" href="https://wa.me/5521992861940"><svg className="button-trace" aria-hidden="true" focusable="false"><rect pathLength="100" rx="24"/></svg>WhatsApp</a>
-          <a href="https://www.instagram.com/arianeazevedo.adv/">Instagram</a>
+          <a href="mailto:arianeazevedo.contato@gmail.com" aria-label="Enviar e-mail para arianeazevedo.contato@gmail.com" title="arianeazevedo.contato@gmail.com">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+              <rect x="3" y="5" width="18" height="14" rx="2" />
+              <path d="m4 7 8 6 8-6" />
+            </svg>
+          </a>
+          <a href="https://wa.me/5521992861940" aria-label="WhatsApp" title="WhatsApp">
+            <WhatsAppIcon />
+          </a>
+          <a href="https://www.instagram.com/arianeazevedo.adv/" aria-label="Instagram" title="Instagram">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true" focusable="false">
+              <rect x="3" y="3" width="18" height="18" rx="5" />
+              <circle cx="12" cy="12" r="4" />
+              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+            </svg>
+          </a>
+          <a href="https://youtube.com/@ariane_pastana_advogada?si=mi-RBpju4I2H3aYB" aria-label="YouTube" title="YouTube">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false">
+              <path fillRule="evenodd" d="M6 4.5h12a4 4 0 0 1 4 4v7a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4v-7a4 4 0 0 1 4-4Zm4 4v7l6-3.5-6-3.5Z" />
+            </svg>
+          </a>
+          <a href="https://www.facebook.com/share/19ZjHMaHPj/?mibextid=wwXIfr" aria-label="Facebook" title="Facebook">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false">
+              <path d="M14 22v-9h3l.5-3H14V8.1c0-.9.3-1.6 1.7-1.6h1.9V3.8a25 25 0 0 0-2.6-.2c-2.6 0-4.4 1.6-4.4 4.5V10h-3v3h3v9H14Z" />
+            </svg>
+          </a>
         </div>
       </div>
     </section>
   </main>
-  <footer className="shell footer"><div><span>Ariane Azevedo Advocacia e Consultoria Jurídica · OAB/GO 75.192</span><p>As informações deste site têm caráter informativo e não substituem consulta jurídica individualizada.</p></div><a href="privacidade.html">Privacidade</a><a href="#inicio">Voltar ao início</a></footer>
+  <footer className="shell footer"><div><span>Ariane Pastana Advocacia e Consultoria Jurídica · OAB/GO 75.192</span><p>As informações deste site têm caráter informativo e não substituem consulta jurídica individualizada.</p></div><a href="/privacidade/">Privacidade</a><a href="#inicio">Voltar ao início</a></footer>
 
-<Script src="/site.js" />
+  <a className="whatsapp-float" href="https://wa.me/5521992861940" aria-label="Fale pelo WhatsApp">
+    <WhatsAppIcon size={32} />
+  </a>
+  <Script src="/site.js" />
     </>
   );
 }

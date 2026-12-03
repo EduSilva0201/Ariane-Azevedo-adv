@@ -28,46 +28,72 @@ h1, h2 { font-family: var(--serif); font-weight: 400; margin: 0; line-height: .9
 h2 { font-family: "Cormorant Garamond", var(--serif); font-weight: 600; font-size: clamp(2.9rem, 5.6vw, 5.4rem); }
 h2 em { color: inherit; font-style: normal; font-weight: inherit; }
 .hero-description { max-width: 25rem; font-size: clamp(1.05rem, 1.5vw, 1.25rem); line-height: 1.6; margin: 1.6rem 0 1.85rem; }
-:is(.button, .nav-contact, .area-contact, .hero-actions > a, .contact-links > a) {
+:is(.button, .nav-contact, .area-contact, .action-link) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 2.85rem;
-  padding: .62rem 1.2rem;
-  border: 1px solid var(--button-border, transparent);
-  border-radius: 999px;
-  background: linear-gradient(var(--button-fill), var(--button-fill)) left center / 0% 100% no-repeat, var(--button-base, transparent);
-  color: var(--button-text, var(--ink));
-  text-decoration: none;
+  gap: .4rem;
+  min-height: 3rem;
   font-weight: 600;
   line-height: 1.25;
-  transition: background-size .32s cubic-bezier(.22,.75,.26,1), border-color .25s ease, transform .15s ease;
+  text-align: center;
+  transition: background-color .2s ease;
 }
-:is(.button, .nav-contact, .area-contact, .hero-actions > a, .contact-links > a):is(:hover, :focus-visible, :active) {
-  background-size: 100% 100%;
-  color: var(--button-text, var(--ink));
+:is(.button, .nav-contact, .area-contact) {
+  padding: .62rem 1.2rem;
+  border: 1px solid var(--action-border);
+  border-radius: .75rem;
+  color: var(--action-text);
+  text-decoration: none;
 }
-:is(.button, .nav-contact, .area-contact, .hero-actions > a, .contact-links > a):active { transform: scale(.97); }
-.button { --button-base: #e8cd95; --button-fill: #f8e3b6; }
-.button.shiny-highlight {
-  --button-text: #fff1d2;
-  position: relative;
-  white-space: nowrap;
-  border: 1px solid #bfa26d;
-  background: #142349;
+:is(.button, .nav-contact, .area-contact):is(:hover, :active) {
+  background-color: var(--action-hover);
+  color: var(--action-text);
 }
-.button.shiny-highlight:is(:hover, :focus-visible, :active) { background: #1b304f; border-color: #bfa26d; }
-.button-trace { position: absolute; inset: -1px; width: calc(100% + 2px); height: calc(100% + 2px); overflow: visible; pointer-events: none; }
-.button-trace rect { x: 1px; y: 1px; width: calc(100% - 2px); height: calc(100% - 2px); fill: none; stroke: #fff0b5; stroke-width: 2.5; stroke-dasharray: 11 89; stroke-linecap: round; filter: drop-shadow(0 0 3px #ffc66d); }
-@media (prefers-reduced-motion: no-preference) {
-  .button-trace rect { animation: border-follow 4.8s linear infinite; }
+.button, .area-contact {
+  --action-border: #b49b68;
+  --action-text: #f1dfbb;
+  --action-hover: #243751;
 }
-@keyframes border-follow { to { stroke-dashoffset: -100; } }
-.nav-contact { --button-border: #b69b68; --button-fill: #eadfc9; }
-.area-contact, .contact-links > a:not(.button) {
-  --button-border: #b49b68;
-  --button-fill: #35445c;
-  --button-text: #f7e0b2;
+.nav-contact {
+  --action-border: #b69b68;
+  --action-text: var(--ink);
+  --action-hover: #eadfc9;
+}
+.action-link, .action-link:hover { color: #f1dfbb; }
+.hero-actions .action-link { text-decoration: none; }
+.hero-actions .action-link:is(:hover, :focus-visible) { text-decoration: underline; }
+.whatsapp-float {
+  position: fixed;
+  z-index: 9;
+  right: max(1.875rem, env(safe-area-inset-right));
+  bottom: max(1.5rem, env(safe-area-inset-bottom));
+  display: grid;
+  place-items: center;
+  width: 3.375rem;
+  height: 3.375rem;
+  border-radius: 50%;
+  background-color: #1ed05e;
+  color: #fff;
+  box-shadow: 0 .45rem 1.25rem #08743e52;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.whatsapp-float:hover { color: #fff; }
+@media (hover: hover) {
+  .whatsapp-float:hover {
+    transform: scale(1.06);
+    box-shadow: 0 .55rem 1.4rem #08743e59;
+  }
+}
+@media (max-width: 34rem) {
+  .whatsapp-float {
+    right: max(1rem, env(safe-area-inset-right));
+    bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+}
+.whatsapp-float:focus-visible {
+  outline-color: var(--ink);
+  box-shadow: 0 0 0 5px #fff;
 }
 .hero {
   background: radial-gradient(ellipse at 75% 31%, #476581 0%, #2e4966 23%, transparent 66%),
@@ -106,7 +132,10 @@ h2 em { color: inherit; font-style: normal; font-weight: inherit; }
   position: relative;
   isolation: isolate;
   display: grid;
-  align-content: start;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  row-gap: .8rem;
+  align-items: start;
   padding: clamp(1.35rem, 2.5vw, 2.1rem);
   border: 1px solid #a68751;
   border-radius: 1rem;
@@ -131,23 +160,27 @@ h2 em { color: inherit; font-style: normal; font-weight: inherit; }
 }
 @keyframes card-arrival { from { opacity: .65; translate: 0 1.1rem; } }
 .area-card p, .section-note, .privacy p { line-height: 1.65; }
-.area-card p { margin: .8rem 0 0; }
-.area-card { grid-template-rows: auto auto auto auto 1fr; }
+.area-card p { margin: 0; }
 .area-card h3 { font-family: "Cormorant Garamond", var(--serif); font-weight: 600; }
 
-.area-card details { margin-top: 1rem; border-color: #b49b684d; }
+.area-card details { border-color: #b49b684d; }
 .area-card summary { min-height: 3.75rem; font-size: 1rem; }
 .area-card summary span { color: #e8cd95; }
 .area-card details p { margin: .75rem 0 1rem; }
 .area-card ul, .detail-list { padding-left: 1.2rem; line-height: 1.6; }
 .area-card li + li, .detail-list li + li { margin-top: .45rem; }
-.area-contact { align-self: end; justify-self: start; margin-top: 1.25rem; }
+.area-contact { margin: .4rem 0 1rem; }
 .help-section { padding-block: clamp(2.5rem, 5vw, 5rem) clamp(2rem, 5vw, 4rem); }
 .help-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .85rem; margin-top: 2rem; }
 .help-card { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr); align-content: start; align-items: center; gap: .55rem .65rem; padding: 1.1rem; border: 1px solid var(--line); border-radius: .7rem; text-decoration: none; background: #fffdf8; transition: background .2s ease, border-color .2s ease, transform .2s ease; }
 .help-icon { width: 1.4rem; height: 1.4rem; color: var(--gold); }
 .help-card small { color: var(--gold); font-size: .85rem; font-weight: 700; }
 .help-card span { grid-column: 1 / -1; font-size: 1.04rem; line-height: 1.45; }
+@media (min-width: 761px) {
+  .help-card { grid-row: span 2; grid-template-rows: subgrid; }
+  .help-card small, .help-icon { align-self: start; }
+  .help-card span { align-self: start; }
+}
 .help-card:is(:hover, :focus-visible) { background: #f1eade; border-color: var(--gold); color: var(--ink); transform: translateY(-2px); }
 .steps { margin: 0; padding-left: 1.5rem; }
 .steps li { padding: .8rem 0 .9rem .25rem; border-bottom: 1px solid var(--line); }
@@ -254,7 +287,18 @@ details p { margin: 0 1.5rem 1.25rem 0; }
 @keyframes photo-depth { from { scale: .975; translate: 0 .65rem; } }
 .contact-inner { padding-block: clamp(3rem, 7vw, 6rem); display: flex; align-items: end; justify-content: space-between; gap: 2rem; }
 .contact .eyebrow, .contact h2 em { color: #e3c78c; }
-.contact-links { display: flex; align-items: center; gap: 1.4rem; }
+.contact-links { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
+.contact-links a {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border: 1px solid #b49b68;
+  border-radius: 50%;
+  color: #f1dfbb;
+  transition: background-color .2s ease, color .2s ease;
+}
+.contact-links a:hover { background-color: #f1dfbb; color: var(--ink); }
 .locations { line-height: 1.65; margin: 1.25rem 0 0; }
 .locations a { color: #e3c78c; }
 .footer { display: flex; justify-content: space-between; gap: 1rem; padding-block: 1.5rem 4rem; font-size: .875rem; }
@@ -300,7 +344,7 @@ h2 { color: var(--gold); }
   .hero-copy .hero-description { margin: .6rem 0 .7rem; }
   .hero-intro { margin-bottom: .85rem; }
   .hero-actions { display: grid; gap: .6rem; }
-  .hero-actions > a { min-height: 3rem; }
+  .hero-actions .action-link { justify-self: center; }
   .hero-caption { font-size: .8rem; padding-block: .7rem; flex-wrap: wrap; gap: .3rem .75rem; }
   .hero { padding-bottom: 2.5rem; }
   h2 { font-size: clamp(2.65rem, 10vw, 4rem); line-height: .96; }
@@ -317,7 +361,6 @@ h2 { color: var(--gold); }
   .highlights { gap: .85rem .65rem; }
   .highlights dd { font-size: .85rem; }
   .contact-inner { flex-direction: column; align-items: start; }
-  .contact-links { flex-wrap: wrap; gap: .55rem; }
   .footer { padding-bottom: 5rem; }
 }
 @media (max-width: 34rem) {
@@ -327,21 +370,11 @@ h2 { color: var(--gold); }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .whatsapp-float:hover { transform: none; }
 
   *, *::before, *::after { transition: none !important; animation: none !important; }
-  :is(.button, .nav-contact, .area-contact, .hero-actions > a, .contact-links > a):active { transform: none; }
 }
 
-.hero-actions > a:not(.button) {
-  --button-text: #f7e0b2;
-  background: transparent;
-  border: 0;
-  border-radius: 0;
-  padding-inline: .25rem;
-  text-decoration: underline;
-  text-underline-offset: .3em;
-  justify-self: center;
-}
 @media (max-width: 760px) {
   .help-grid { grid-template-columns: 1fr; gap: 0; border-top: 1px solid var(--line); }
   .help-card {
