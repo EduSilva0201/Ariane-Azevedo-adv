@@ -127,12 +127,13 @@ h2 em { color: inherit; font-style: normal; font-weight: inherit; }
 .highlights dt { font: clamp(1.75rem, 2.45vw, 2.45rem)/1 var(--serif); color: #e8cd95; }
 .highlights dd { margin: .35rem 0 0; color: var(--paper); font-size: .9375rem; line-height: 1.45; }
 .section-space { padding-block: clamp(3.5rem, 5.5vw, 6rem); }
-.area-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: clamp(1.75rem, 4vw, 3rem); }
+.area-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1rem; margin-top: clamp(1.75rem, 4vw, 3rem); }
 .area-card {
   position: relative;
   isolation: isolate;
   display: grid;
-  grid-row: span 3;
+  grid-column: span 2;
+  grid-row: span 4;
   grid-template-rows: subgrid;
   row-gap: .8rem;
   align-items: start;
@@ -169,6 +170,13 @@ h2 em { color: inherit; font-style: normal; font-weight: inherit; }
 .area-card details p { margin: .75rem 0 1rem; }
 .area-card ul, .detail-list { padding-left: 1.2rem; line-height: 1.6; }
 .area-card li + li, .detail-list li + li { margin-top: .45rem; }
+.defense-cards img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: center 20%; border-radius: .5rem; }
+.defense-articles { max-width: 50rem; }
+.defense-articles h1, .defense-articles h2 { color: var(--ink); }
+.defense-articles h1 { margin-top: 1.4rem; font-size: clamp(3rem, 6vw, 5rem); }
+.defense-articles h2 { font-size: clamp(2rem, 4vw, 3rem); }
+.defense-articles article { margin-top: 2rem; border-top: 1px solid var(--line); padding-top: 1.5rem; }
+.defense-articles .article-paragraph { white-space: pre-line; }
 .area-contact { margin: .4rem 0 1rem; }
 .help-section { padding-block: clamp(2.5rem, 5vw, 5rem) clamp(2rem, 5vw, 4rem); }
 .help-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .85rem; margin-top: 2rem; }
@@ -194,7 +202,6 @@ h2 em { color: inherit; font-style: normal; font-weight: inherit; }
 .editorial-photo { margin: 0; width: min(100%, 29rem); }
 .editorial-photo img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
 .editorial-photo figcaption { margin-top: .65rem; font-size: .875rem; color: var(--gold); }
-.camara-photo { justify-self: end; }
 .atendimento-photo { margin-top: 1.4rem; }
 .privacy { max-width: 44rem; }
 .privacy h1 { font-size: clamp(3rem, 7vw, 5rem); color: var(--gold); }
@@ -258,9 +265,13 @@ details p { margin: 0 1.5rem 1.25rem 0; }
 .about:not(#sobre) > .shell {
   background: #f1eade;
   border-radius: clamp(1rem, 3vw, 2.5rem);
-  padding-inline: clamp(1.35rem, 5vw, 5rem);
+  padding-inline: clamp(.875rem, 2.5vw, 2.5rem);
 }
-#sobre > .shell { padding-bottom: clamp(2.75rem, 5vw, 5rem); }
+.about-content {
+  display: grid;
+  align-items: center;
+}
+.profile-copy > p { max-width: 68ch; margin-block: 1.25rem 0; }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .about > .shell, .practice-section > .shell, .contact > .shell, main > .section-space > h2, main > .editorial > h2, #consultoria > .editorial-photo {
@@ -275,7 +286,7 @@ details p { margin: 0 1.5rem 1.25rem 0; }
   from { transform: perspective(1050px) translateY(.8rem) rotateX(-9deg) scale(.98); }
   to { transform: perspective(1050px) translateY(0) rotateX(0) scale(1); }
 }
-.footer p { max-width: 36rem; }
+.footer p { max-width: 36rem; margin: .2rem 0 0; }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .area-card { animation-range: entry var(--arrival-delay, 0%) entry calc(64% + var(--arrival-delay, 0%)); }
@@ -301,7 +312,7 @@ details p { margin: 0 1.5rem 1.25rem 0; }
 .contact-links a:hover { background-color: #f1dfbb; color: var(--ink); }
 .locations { line-height: 1.65; margin: 1.25rem 0 0; }
 .locations a { color: #e3c78c; }
-.footer { display: flex; justify-content: space-between; gap: 1rem; padding-block: 1.5rem 4rem; font-size: .875rem; }
+.footer { display: flex; align-items: center; justify-content: space-between; gap: .6rem 1.25rem; padding-block: .75rem; padding-inline-end: max(4rem, calc(4rem + env(safe-area-inset-right) - 1.875rem)); font-size: .8125rem; }
 h2 { color: var(--gold); }
 .contact h2 { color: #e3c78c; }
 .mobile-menu { display: none; }
@@ -355,18 +366,19 @@ h2 { color: var(--gold); }
   #sobre .profile-photo { order: 1; }
   .profile-photo, .editorial-photo { width: min(100%, 22rem); justify-self: center; }
   .consultoria-photo { order: 1; }
-  .area-grid, .highlights { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .highlights { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .area-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .area-grid, .help-grid { margin-top: 1.2rem; }
   .help-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .highlights { gap: .85rem .65rem; }
   .highlights dd { font-size: .85rem; }
   .contact-inner { flex-direction: column; align-items: start; }
-  .footer { padding-bottom: 5rem; }
 }
 @media (max-width: 34rem) {
   .area-grid, .institution-grid { grid-template-columns: 1fr; }
+  .area-grid > .area-card { grid-column: 1; }
   .help-card { padding: .85rem; }
-  .footer { flex-direction: column; }
+  .footer { flex-direction: column; align-items: flex-start; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -398,5 +410,86 @@ h2 { color: var(--gold); }
     border: solid var(--gold);
     border-width: 1px 1px 0 0;
     transform: rotate(45deg);
+  }
+}
+
+.site-scroll { height: 100vh; height: 100dvh; overflow-y: auto; scroll-padding-block: 7rem 1rem; }
+.help-section .help-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.more-situations { margin-top: 1rem; }
+.more-situations > summary { width: fit-content; }
+.more-situations .help-grid { margin-top: .5rem; }
+.area-card:focus-visible { outline-color: var(--gold); }
+.area-card :focus-visible { outline-color: #f1dfbb; }
+.back-to-situations { display: inline-block; padding-block: .6rem; }
+.area-card .back-to-situations:hover { color: #f1dfbb; }
+.about-content, #consultoria, .attendance {
+  max-width: 68rem;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 3vw, 3rem);
+  padding-block: clamp(2rem, 3.5vw, 3.5rem);
+}
+#consultoria { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
+.about-content .camara-photo,
+#consultoria .consultoria-photo,
+.attendance .atendimento-photo {
+  width: 100%;
+  margin: 0;
+  justify-self: stretch;
+}
+.about-content .camara-photo img { aspect-ratio: 4 / 5; object-fit: cover; object-position: center 60%; }
+#consultoria .consultoria-photo img,
+.attendance .atendimento-photo img { aspect-ratio: 5 / 6; object-fit: cover; object-position: center 40%; }
+.attendance p + .button { margin-top: .35rem; }
+.on-paper { --action-text: var(--ink); --action-hover: #f1dfbb; }
+.faq-group > details { margin-inline-start: 1rem; }
+.footer nav { flex-wrap: wrap; gap: .5rem 1rem; }
+.footer nav a { font-size: inherit; }
+.footer-links { text-align: end; }
+.footer-links nav { justify-content: flex-end; }
+.footer .developer-credit { display: flex; align-items: center; justify-content: flex-end; gap: .45rem; margin-top: .4rem; }
+.developer-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 1.75rem;
+  border: 1px solid #b69b65;
+  border-radius: .25rem;
+  background: var(--ink);
+  color: #f0d49b;
+  font: 600 1.15rem/1 "Cormorant Garamond", Georgia, serif;
+  letter-spacing: .03em;
+  text-decoration: none;
+}
+.developer-mark:hover { color: var(--ink); background: #f0d49b; }
+@media (max-width: 42rem) {
+  .footer-links { text-align: start; }
+  .footer-links nav, .footer .developer-credit { justify-content: flex-start; }
+}
+@media (min-width: 70rem) {
+  .about-content, #consultoria, .attendance {
+    max-width: 92rem;
+    grid-template-columns: minmax(0, 1fr) clamp(26rem, 28vw, 30rem);
+    column-gap: clamp(2.5rem, 4vw, 4.5rem);
+  }
+  #consultoria {
+    grid-template-columns: clamp(26rem, 28vw, 30rem) minmax(0, 1fr);
+  }
+  .profile-copy > p {
+    max-width: 74ch;
+    font-size: 1.125rem;
+  }
+}
+@media (max-width: 64rem) { .site-scroll { scroll-padding-block-start: 1rem; } }
+@media (max-width: 760px) {
+  .help-section .help-grid { grid-template-columns: minmax(0, 1fr); }
+  .about-content, #consultoria, .attendance {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+  .about-content .camara-photo,
+  #consultoria .consultoria-photo,
+  .attendance .atendimento-photo {
+    width: min(100%, 24rem);
+    justify-self: center;
   }
 }

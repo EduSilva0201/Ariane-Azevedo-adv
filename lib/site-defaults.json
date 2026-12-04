@@ -1,0 +1,253 @@
+{
+  "text": {
+    "inicio": {
+      "firstName": "Ariane ",
+      "lastName": "Pastana",
+      "subtitle": "Advocacia e Consultoria Jurídica",
+      "description": "Orientação jurídica clara e responsável para compreender seus direitos e os próximos passos.",
+      "practice": "Atuação previdenciária, familiar, consumerista, criminal e militar.",
+      "contact": "Informações sobre atendimento",
+      "areas": "Conheça as áreas de atuação ",
+      "coverage": "Atendimento on-line em todo o Brasil | Goiânia/GO e Brasília/DF",
+      "registration": "OAB/GO 75.192"
+    },
+    "sobre": {
+      "title": "Conheça a",
+      "emphasis": "Dra. Ariane Pastana.",
+      "text1": "Sou Ariane Pastana, advogada inscrita na OAB/GO sob o nº 75.192, graduada em Direito pela Universidade Salgado de Oliveira e com MBA em Gestão Empresarial pela Fundação Getulio Vargas (FGV). Minha atuação reúne orientação jurídica, análise de documentos e defesa de direitos, com atenção às particularidades de cada caso. Acredito em uma advocacia que explica, orienta e atua com responsabilidade.",
+      "text2": "Períodos de estudo nos Estados Unidos e na Espanha",
+      "text3": "Secretária-Geral da Comissão Especial de Ação Social e Cidadania da OAB/GO",
+      "caption": "Câmara Municipal de Goiânia"
+    },
+    "consultoria": {
+      "title": "Consultoria",
+      "emphasis": "jurídica.",
+      "text1": "Análise de documentos e processos",
+      "text2": "Orientação preventiva",
+      "text3": "Negociação extrajudicial",
+      "text4": "Requerimentos administrativos",
+      "text5": "Análise de documentos, contratos e processos",
+      "text6": "Orientação preventiva, pareceres e avaliação de riscos",
+      "text7": "Negociação de acordos e notificações extrajudiciais",
+      "text8": "Requerimentos administrativos, inclusive pedidos de isenção de IPVA"
+    },
+    "atendimento": {
+      "title": "Como funciona",
+      "emphasis": "o atendimento.",
+      "step1": "Primeiro contato",
+      "stepText1": "Informe brevemente sua necessidade pelo canal oficial, sem enviar documentos sensíveis inicialmente.",
+      "step2": "Consulta jurídica",
+      "stepText2": "Análise da situação e orientação sobre alternativas, riscos e documentos.",
+      "step3": "Contratação e acompanhamento",
+      "stepText3": "Formalização dos serviços e comunicação sobre os atos relevantes.",
+      "text4": "As informações fornecidas durante o atendimento são tratadas com sigilo profissional."
+    },
+    "contato": {
+      "title": "Informações sobre",
+      "emphasis": "atendimento.",
+      "location": "Atendimento on-line em todo o Brasil. Goiânia/GO e Brasília/DF."
+    },
+    "como-posso-ajudar": {
+      "title": "Como posso",
+      "emphasis": "ajudar você?",
+      "category1": "Previdenciário",
+      "situation1": "Meu benefício do INSS foi negado.",
+      "category2": "Assistencial",
+      "situation2": "Meu filho tem autismo. Ele pode ter direito ao BPC?",
+      "category3": "Previdenciário",
+      "situation3": "Estou grávida. Tenho direito ao salário-maternidade?",
+      "category4": "Consumidor",
+      "situation4": "Sofri um golpe ou fizeram um empréstimo em meu nome.",
+      "category5": "Família",
+      "situation5": "Preciso resolver pensão, guarda ou convivência com meus filhos.",
+      "category6": "Criminal e militar",
+      "situation6": "Tenho um familiar preso. Preciso de orientação jurídica.",
+      "category7": "Previdenciário",
+      "situation7": "Sofri um acidente e fiquei com sequelas.",
+      "category8": "Civil e patrimonial",
+      "situation8": "Meu imóvel está ameaçado de penhora.",
+      "category10": "Consultoria",
+      "situation10": "Preciso de uma consulta ou análise de documentos."
+    },
+    "atuacao": {
+      "title": "Áreas de",
+      "emphasis": "atuação."
+    },
+    "area-previdenciario": {
+      "h3-1": "Previdenciário e assistencial",
+      "p-1": "A orientação jurídica ajuda a identificar os requisitos de um benefício, analisar uma negativa do INSS e avaliar alternativas administrativas ou judiciais.",
+      "li-1": "BPC/LOAS para idosos e pessoas com deficiência, inclusive autismo, conforme requisitos",
+      "li-2": "Salário-maternidade para gestantes e mães, conforme requisitos",
+      "li-3": "Auxílio-doença (benefício por incapacidade temporária) e restabelecimento",
+      "li-4": "Auxílio-acidente para quem ficou com sequelas que reduzem a capacidade de trabalho",
+      "li-5": "Aposentadorias, inclusive aposentadoria por invalidez (por incapacidade permanente)",
+      "li-6": "Benefícios negados, suspensos ou cessados, recursos e perícias",
+      "li-7": "Habilitação de familiares para receber valores devidos a segurado falecido, quando cabível",
+      "p-2": "O diagnóstico, por si só, não garante o benefício. Cada situação exige análise dos critérios legais e dos documentos médicos."
+    },
+    "area-consumidor": {
+      "h3-1": "Consumidor e fraudes bancárias",
+      "p-1": "Análise de fraudes, cobranças e falhas de serviço para identificar responsabilidades e as medidas juridicamente possíveis.",
+      "li-1": "Golpes via Pix, aplicativos e plataformas digitais",
+      "li-2": "Empréstimos não contratados e consignados indevidos",
+      "li-3": "Descontos, cobranças e negativação indevida",
+      "li-4": "Problemas com compras, entregas, faculdades e prestação de serviços",
+      "li-5": "Direito de arrependimento em compras on-line",
+      "li-6": "Restituição e danos materiais ou morais, quando cabíveis",
+      "li-7": "Acordos, recursos e cumprimento de sentença",
+      "p-2": "A recuperação de valores depende das provas e das circunstâncias de cada caso."
+    },
+    "area-familia": {
+      "h3-1": "Família",
+      "p-1": "Orientação em conflitos familiares, com atenção às necessidades das crianças e adolescentes e à realidade de cada família.",
+      "li-1": "Divórcio consensual ou litigioso",
+      "li-2": "Pensão alimentícia, fixação, revisão e cobrança",
+      "li-3": "Guarda, convivência familiar e regulamentação de visitas",
+      "li-4": "Reconhecimento e investigação de paternidade",
+      "li-5": "Alienação parental",
+      "li-6": "Acordos familiares e medidas urgentes, quando cabíveis",
+      "p-2": "A revisão da pensão depende de mudança nas necessidades de quem recebe ou nas possibilidades de quem paga."
+    },
+    "area-criminal": {
+      "h3-1": "Direito Criminal e Execução Penal",
+      "p-1": "Defesa técnica e orientação em investigações e processos criminais, com atenção às garantias constitucionais e aos direitos durante o cumprimento da pena.",
+      "h4-1": "Criminal",
+      "li-1": "Análise de processos, provas e decisões",
+      "li-2": "Audiência de custódia",
+      "li-3": "Habeas corpus, recursos, memoriais e revisão criminal",
+      "li-4": "Revisão da pena (dosimetria, quando pertinente), nulidades e garantias processuais",
+      "h4-3": "Execução penal",
+      "li-6": "Cálculo da pena, progressão de regime, remição e parcelamento de multa",
+      "li-7": "Direitos das pessoas privadas de liberdade, visitas e orientação aos familiares",
+      "p-2": "Os benefícios na execução da pena dependem dos requisitos legais e da situação processual."
+    },
+    "area-militar": {
+      "h3-1": "Direito Penal Militar e Defesa de Militares",
+      "p-1": "Orientação e defesa em inquéritos policiais militares e processos perante a Justiça Militar.",
+      "li-1": "Direito Penal Militar: defesa de militares, crimes militares, inquéritos policiais militares (IPM) e processos perante a Justiça Militar.",
+      "li-2": "Execução Penal: progressão de regime, remição de pena, livramento condicional, cálculo de pena, direitos das pessoas privadas de liberdade e assistência jurídica aos familiares.",
+      "li-3": "Direito Criminal: defesa em investigações e processos criminais, audiências de custódia e pedidos de liberdade."
+    },
+    "area-civil": {
+      "h3-1": "Civil e patrimonial",
+      "p-1": "Análise de conflitos contratuais, dívidas e medidas judiciais relacionadas ao patrimônio.",
+      "li-1": "Contratos, notificações e cobranças",
+      "li-2": "Responsabilidade civil e indenizações",
+      "li-3": "Defesa em execução e cumprimento de sentença, inclusive arbitral",
+      "li-4": "Impenhorabilidade do bem de família e defesa da moradia",
+      "li-5": "Pesquisa patrimonial por meios judiciais",
+      "li-6": "Juizados Especiais Cíveis e negociação de acordos",
+      "p-2": "A proteção do imóvel depende das circunstâncias do caso e das exceções previstas em lei."
+    },
+    "tribunais": {
+      "field1": "Tribunais e Direitos Humanos",
+      "field2": "STF — Supremo Tribunal Federal",
+      "field3": "Atuação jurídica em matéria constitucional e criminal.",
+      "field4": "Matéria criminal e constitucional, habeas corpus, memoriais, agravos, mandado de segurança, revisão criminal e execução penal.",
+      "field5": "STM — Superior Tribunal Militar",
+      "field6": "Atuação em matéria penal militar.",
+      "field7": "Defesa escrita em matéria penal militar.",
+      "field8": "CIDH — Comissão Interamericana de Direitos Humanos",
+      "field9": "Atuação em demandas de proteção internacional dos direitos humanos.",
+      "field10": "Petições, memoriais de admissibilidade, pedidos de medidas cautelares e análise da Convenção Americana sobre Direitos Humanos.",
+      "field11": "A CIDH não é tribunal nem instância recursal comum. A admissibilidade depende dos requisitos aplicáveis, inclusive de eventuais exceções ao esgotamento dos recursos internos.",
+      "field12": "Justiça Estadual e Federal",
+      "field13": "Atuação consultiva e contenciosa em diferentes instâncias.",
+      "field14": "Demandas cíveis, familiares, consumeristas e previdenciárias, recursos e cumprimento de sentença."
+    },
+    "perguntas": {
+      "title": "Perguntas frequentes"
+    }
+  },
+  "faq": [
+    {
+      "title": "Sobre o atendimento",
+      "items": [
+        {
+          "question": "Preciso morar em Goiânia ou Brasília?",
+          "answer": "Não. O atendimento pode ser realizado on-line em todo o Brasil."
+        },
+        {
+          "question": "Como funciona a consulta jurídica?",
+          "answer": "A consulta permite analisar sua situação, os documentos e as alternativas jurídicas aplicáveis."
+        },
+        {
+          "question": "Quais documentos devo apresentar?",
+          "answer": "Os documentos necessários dependem do assunto e serão indicados durante o atendimento. Evite enviar dados sensíveis antes de receber orientação."
+        },
+        {
+          "question": "Como são definidos os honorários?",
+          "answer": "Os honorários são tratados individualmente, conforme os serviços e as características da demanda, com formalização em contrato quando houver contratação."
+        },
+        {
+          "question": "Como acompanho meu processo?",
+          "answer": "Após a contratação, são comunicados os atos relevantes da demanda pelos canais acordados."
+        },
+        {
+          "question": "Como obtenho informações sobre atendimento?",
+          "answer": "O WhatsApp profissional está disponível na seção de contato deste site."
+        }
+      ]
+    },
+    {
+      "title": "Previdenciário e assistencial",
+      "items": [
+        {
+          "question": "Meu benefício foi negado. Posso recorrer?",
+          "answer": "Dependendo do caso, pode caber recurso administrativo ou ação judicial. Guarde a carta de indeferimento e os documentos médicos."
+        },
+        {
+          "question": "Estou grávida. Tenho direito ao salário-maternidade?",
+          "answer": "É preciso verificar sua situação junto à Previdência e os requisitos aplicáveis."
+        },
+        {
+          "question": "Meu filho tem autismo. Pode receber o BPC?",
+          "answer": "Pode, se preencher os requisitos legais do benefício, que incluem critérios de renda familiar e avaliação da deficiência."
+        },
+        {
+          "question": "Sofri um acidente. Tenho direito a algum benefício?",
+          "answer": "Se ficaram sequelas que reduzem sua capacidade de trabalho, pode haver direito ao auxílio-acidente. É necessário analisar documentos e a qualidade de segurado."
+        }
+      ]
+    },
+    {
+      "title": "Consumidor e fraudes bancárias",
+      "items": [
+        {
+          "question": "Sofri um golpe. Vou receber meu dinheiro de volta?",
+          "answer": "A restituição depende da análise das provas e da responsabilidade dos envolvidos. Registre boletim de ocorrência e guarde comprovantes e conversas."
+        }
+      ]
+    },
+    {
+      "title": "Família",
+      "items": [
+        {
+          "question": "Posso mudar o valor da pensão?",
+          "answer": "A revisão pode ser cabível quando houver mudança relevante nas necessidades de quem recebe ou nas possibilidades de quem paga."
+        }
+      ]
+    }
+  ],
+  "images": {
+    "hero": {
+      "src": "/retratos/ariane-hero-editorial.jpg",
+      "alt": "Ariane Pastana sentada com um livro, em um ambiente azul-marinho"
+    },
+    "sobre": {
+      "src": "/retratos/ariane-camara-goiania.jpg",
+      "srcSet": "/retratos/ariane-camara-goiania-480.webp 480w, /retratos/ariane-camara-goiania-800.webp 800w",
+      "alt": "Ariane Pastana em frente à Câmara Municipal de Goiânia"
+    },
+    "consultoria": {
+      "src": "/retratos/ariane-consultoria-tablet.jpg",
+      "srcSet": "/retratos/ariane-consultoria-tablet-480.webp 480w, /retratos/ariane-consultoria-tablet-800.webp 800w",
+      "alt": "Ariane Pastana sentada com um tablet"
+    },
+    "atendimento": {
+      "src": "/retratos/ariane-atendimento.jpg",
+      "srcSet": "/retratos/ariane-atendimento-480.webp 480w, /retratos/ariane-atendimento-720.webp 720w",
+      "alt": "Ariane Pastana à mesa com um notebook"
+    }
+  }
+}

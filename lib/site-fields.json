@@ -1,0 +1,205 @@
+{
+  "inicio": {
+    "title": "Primeira tela",
+    "fields": {
+      "firstName": "Primeira linha do nome",
+      "lastName": "Segunda linha do nome",
+      "subtitle": "Assinatura profissional",
+      "description": "Apresentação",
+      "practice": "Áreas em destaque",
+      "contact": "Botão de contato",
+      "areas": "Link para as áreas",
+      "coverage": "Abrangência do atendimento",
+      "registration": "Registro profissional"
+    }
+  },
+  "sobre": {
+    "title": "Sobre",
+    "fields": {
+      "title": "Início do título",
+      "emphasis": "Destaque do título",
+      "text1": "Biografia",
+      "text2": "Períodos de estudo nos Estados Unidos e na Espanha",
+      "text3": "Secretária-Geral da Comissão Especial de Ação Social e Cidadania da OAB/GO",
+      "caption": "Legenda da fotografia"
+    }
+  },
+  "consultoria": {
+    "title": "Consultoria",
+    "fields": {
+      "title": "Início do título",
+      "emphasis": "Destaque do título",
+      "text1": "Análise de documentos e processos",
+      "text2": "Orientação preventiva",
+      "text3": "Negociação extrajudicial",
+      "text4": "Requerimentos administrativos",
+      "text5": "Análise de documentos, contratos e processos",
+      "text6": "Orientação preventiva, pareceres e avaliação de riscos",
+      "text7": "Negociação de acordos e notificações extrajudiciais",
+      "text8": "Requerimentos administrativos, inclusive pedidos de isenção de IPVA"
+    }
+  },
+  "atendimento": {
+    "title": "Atendimento",
+    "fields": {
+      "title": "Início do título",
+      "emphasis": "Destaque do título",
+      "step1": "Etapa 1",
+      "stepText1": "Descrição da etapa 1",
+      "step2": "Etapa 2",
+      "stepText2": "Descrição da etapa 2",
+      "step3": "Etapa 3",
+      "stepText3": "Descrição da etapa 3",
+      "text4": "Sigilo profissional"
+    }
+  },
+  "contato": {
+    "title": "Contato",
+    "fields": {
+      "title": "Início do título",
+      "emphasis": "Destaque do título",
+      "location": "Localidades e modalidade"
+    }
+  },
+  "como-posso-ajudar": {
+    "title": "Situações de atendimento",
+    "fields": {
+      "title": "Início do título",
+      "emphasis": "Destaque do título",
+      "category1": "Categoria do atalho 1",
+      "situation1": "Texto do atalho 1",
+      "category2": "Categoria do atalho 2",
+      "situation2": "Texto do atalho 2",
+      "category3": "Categoria do atalho 3",
+      "situation3": "Texto do atalho 3",
+      "category4": "Categoria do atalho 4",
+      "situation4": "Texto do atalho 4",
+      "category5": "Categoria do atalho 5",
+      "situation5": "Texto do atalho 5",
+      "category6": "Categoria do atalho 6",
+      "situation6": "Texto do atalho 6",
+      "category7": "Categoria do atalho 7",
+      "situation7": "Texto do atalho 7",
+      "category8": "Categoria do atalho 8",
+      "situation8": "Texto do atalho 8",
+      "category10": "Categoria do atalho 9",
+      "situation10": "Texto do atalho 9"
+    }
+  },
+  "atuacao": {
+    "title": "Áreas de atuação",
+    "fields": {
+      "title": "Início do título",
+      "emphasis": "Destaque do título"
+    }
+  },
+  "area-previdenciario": {
+    "title": "Previdenciário e assistencial",
+    "fields": {
+      "h3-1": "Nome da área",
+      "p-1": "Apresentação",
+      "li-1": "Serviço 1",
+      "li-2": "Serviço 2",
+      "li-3": "Serviço 3",
+      "li-4": "Serviço 4",
+      "li-5": "Serviço 5",
+      "li-6": "Serviço 6",
+      "li-7": "Serviço 7",
+      "p-2": "Observação"
+    }
+  },
+  "area-consumidor": {
+    "title": "Consumidor e fraudes bancárias",
+    "fields": {
+      "h3-1": "Nome da área",
+      "p-1": "Apresentação",
+      "li-1": "Serviço 1",
+      "li-2": "Serviço 2",
+      "li-3": "Serviço 3",
+      "li-4": "Serviço 4",
+      "li-5": "Serviço 5",
+      "li-6": "Serviço 6",
+      "li-7": "Serviço 7",
+      "p-2": "Observação"
+    }
+  },
+  "area-familia": {
+    "title": "Família",
+    "fields": {
+      "h3-1": "Nome da área",
+      "p-1": "Apresentação",
+      "li-1": "Serviço 1",
+      "li-2": "Serviço 2",
+      "li-3": "Serviço 3",
+      "li-4": "Serviço 4",
+      "li-5": "Serviço 5",
+      "li-6": "Serviço 6",
+      "p-2": "Observação"
+    }
+  },
+  "area-criminal": {
+    "title": "Direito Criminal e Execução Penal",
+    "fields": {
+      "h3-1": "Nome da área",
+      "p-1": "Apresentação",
+      "h4-1": "Subtópico 1",
+      "li-1": "Serviço 1",
+      "li-2": "Serviço 2",
+      "li-3": "Serviço 3",
+      "li-4": "Serviço 4",
+      "h4-3": "Subtópico 2",
+      "li-6": "Serviço 6",
+      "li-7": "Serviço 7",
+      "p-2": "Observação"
+    }
+  },
+  "area-militar": {
+    "title": "Direito Penal Militar e Defesa de Militares",
+    "fields": {
+      "h3-1": "Nome da área",
+      "p-1": "Apresentação",
+      "li-1": "Direito Penal Militar",
+      "li-2": "Execução Penal",
+      "li-3": "Direito Criminal"
+    }
+  },
+  "area-civil": {
+    "title": "Civil e patrimonial",
+    "fields": {
+      "h3-1": "Nome da área",
+      "p-1": "Apresentação",
+      "li-1": "Serviço 1",
+      "li-2": "Serviço 2",
+      "li-3": "Serviço 3",
+      "li-4": "Serviço 4",
+      "li-5": "Serviço 5",
+      "li-6": "Serviço 6",
+      "p-2": "Observação"
+    }
+  },
+  "tribunais": {
+    "title": "Tribunais e Direitos Humanos",
+    "fields": {
+      "field1": "Título 1",
+      "field2": "Título 2",
+      "field3": "Descrição ou detalhe 3",
+      "field4": "Descrição ou detalhe 4",
+      "field5": "Título 5",
+      "field6": "Descrição ou detalhe 6",
+      "field7": "Descrição ou detalhe 7",
+      "field8": "Título 8",
+      "field9": "Descrição ou detalhe 9",
+      "field10": "Descrição ou detalhe 10",
+      "field11": "Descrição ou detalhe 11",
+      "field12": "Título 12",
+      "field13": "Descrição ou detalhe 13",
+      "field14": "Descrição ou detalhe 14"
+    }
+  },
+  "perguntas": {
+    "title": "Perguntas frequentes",
+    "fields": {
+      "title": "Título da seção"
+    }
+  }
+}

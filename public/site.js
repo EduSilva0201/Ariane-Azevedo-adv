@@ -1,13 +1,40 @@
-const mobileMenu = document.querySelector(".mobile-menu");
-mobileMenu.addEventListener("click", (event) => {
-  if (event.target.closest("a")) mobileMenu.open = false;
-});
-mobileMenu.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && mobileMenu.open) {
-    mobileMenu.open = false;
-    mobileMenu.querySelector("summary").focus();
+
+const menu = document.querySelector(".mobile-menu");
+
+menu.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && menu.open) {
+    menu.open = false;
+    menu.querySelector("summary").focus();
   }
 });
+
+function revealDestination() {
+  const id = window.location.hash.slice(1);
+  const target = document.getElementById(id);
+  if (!target) return;
+
+  const services = target.closest(".area-card, #consultoria")?.querySelector("details");
+  if (services) services.open = true;
+
+  if (!target.hasAttribute("tabindex")) target.tabIndex = -1;
+  target.focus({ preventScroll: true });
+  target.scrollIntoView({ block: "start", behavior: "instant" });
+
+  menu.open = false;
+}
+
+window.addEventListener("hashchange", revealDestination);
+document.addEventListener("click", (event) => {
+  const link = event.target.closest('a[href^="#"]');
+  if (!link) {
+    if (!menu.contains(event.target)) menu.open = false;
+    return;
+  }
+
+  if (link.hash === window.location.hash) revealDestination();
+});
+
+revealDestination();
 
 const pointerMotion = window.matchMedia(
   "(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)"
