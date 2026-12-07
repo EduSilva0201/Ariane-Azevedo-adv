@@ -16,7 +16,24 @@ const tabs = [
   { id: "text", label: "Textos", description: "Edite os títulos e textos das seções do site." },
   { id: "images", label: "Fotografias", description: "Visualize e substitua as fotos do site." },
   { id: "faq", label: "Perguntas frequentes", description: "Organize as perguntas e respostas por assunto." },
+  { id: "articles", label: "Artigos", description: "Edite o título, o resumo, a autoria e o conteúdo dos artigos." },
 ];
+
+const icons = {
+  overview: "M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z",
+  text: "M5 4h14 M12 4v16 M8 20h8 M5 4v3 M19 4v3",
+  images: "M3 4h18v16H3z M3 16l5-5 4 4 3-3 6 6 M15 8h.01",
+  faq: "M20 4H4v12h4l4 4v-4h8z M10 8a2 2 0 1 1 3 1.7c-.6.3-1 .7-1 1.3 M12 13h.01",
+  articles: "M6 3h9l4 4v14H6z M15 3v5h4 M9 12h7 M9 16h7",
+  external: "M13 5h6v6 M19 5l-8 8 M10 5H5v14h14v-5",
+  logout: "M10 4H5v16h5 M9 12h11m-4-4 4 4-4 4",
+  arrow: "M5 12h14m-5-5 5 5-5 5",
+};
+
+function AdminIcon({ name }) {
+  return <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+    strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={icons[name]} /></svg>;
+}
 
 async function request(options = {}) {
   const response = await fetch(endpoint, { cache: "no-store", ...options });
@@ -133,6 +150,76 @@ function FaqFields({ groups, onChange }) {
   );
 }
 
+const articleFields = [
+  { key: "title", label: "Título", limit: 250 },
+  { key: "summary", label: "Resumo", limit: 1000 },
+  { key: "byline", label: "Autoria", limit: 250 },
+];
+
+const blockLabels = {
+  text: "Parágrafo",
+  heading: "Subtítulo",
+  items: "Lista com marcadores",
+  orderedItems: "Lista numerada",
+};
+
+function ArticleFields({ articles, onChange }) {
+  return (
+    <div className="admin-collections">
+      {articles.map(article => {
+        function update(fields) {
+          onChange(article.id, fields);
+        }
+        return (
+          <details className="admin-group" key={article.id}>
+            <summary>{article.title || "Artigo sem título"}</summary>
+            <div className="admin-field-list">
+              {articleFields.map(({ key, label, limit }) => (
+                <label key={key}>{label}
+                  <textarea value={article[key]} rows={2} maxLength={limit}
+                    onChange={event => update({ [key]: event.target.value })} />
+                </label>
+              ))}
+              {article.sections.map((block, index) => {
+                const [[type, value]] = Object.entries(block);
+                const isList = Array.isArray(value);
+                return (
+                  <fieldset key={index}>
+                    <legend>{blockLabels[type]}</legend>
+                    <label>{isList ? "Um item por linha" : blockLabels[type]}
+                      <textarea value={isList ? value.join("\n") : value} rows={type === "heading" ? 2 : 4}
+                        maxLength={type === "heading" ? 250 : type === "text" ? 5000 : undefined}
+                        onChange={event => {
+                          const next = event.target.value;
+                          update({ sections: article.sections.map((entry, i) =>
+                            i === index ? { [type]: isList ? next.split("\n") : next } : entry) });
+                        }} />
+                    </label>
+                    <button type="button" disabled={article.sections.length === 1}
+                      onClick={() => update({ sections: article.sections.filter((_, i) => i !== index) })}>
+                      Remover bloco
+                    </button>
+                  </fieldset>
+                );
+              })}
+              <div className="admin-actions">
+                {Object.entries(blockLabels).map(([type, label]) => (
+                  <button key={type} type="button" disabled={article.sections.length >= 120}
+                    onClick={() => update({
+                      sections: [...article.sections, { [type]: type === "items" || type === "orderedItems" ? [""] : "" }],
+                    })}>
+                    Adicionar {label.toLowerCase()}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </details>
+        );
+      })}
+    </div>
+  );
+}
+
 export default function Editor() {
   const [snapshot, setSnapshot] = useState(null);
   const [draft, setDraft] = useState(null);
@@ -202,7 +289,7 @@ export default function Editor() {
     }, "Alterações publicadas. Já estão disponíveis no site.");
   }
 
-  if (loading) return <main className="admin-shell"><p role="status">Carregando painel…</p></main>;
+  if (loading) return <main className="admin-shell admin-login"><p role="status">Carregando painel…</p></main>;
 
   if (!snapshot) return (
     <main className="admin-shell admin-login">
@@ -216,7 +303,7 @@ export default function Editor() {
           form.reset();
         });
       }}>
-        <img src="/monograma.svg" alt="" width="60" />
+        <span className="admin-emblem"><img src="/monograma.svg" alt="" width="38" /></span>
         <h1>Painel administrativo</h1>
         <label>Senha<input name="password" type="password" autoComplete="current-password" required maxLength={256} /></label>
         {error && <p className="admin-error" role="alert">{error}</p>}
@@ -225,36 +312,64 @@ export default function Editor() {
     </main>
   );
 
+  const activeTab = tabs.find(({ id }) => id === tab);
+  const counts = {
+    text: `${Object.keys(sections).length} seções`,
+    images: `${Object.keys(draft.images).length} fotografias`,
+    faq: `${draft.faq.reduce((total, group) => total + group.items.length, 0)} perguntas`,
+    articles: `${draft.articles.length} artigos`,
+  };
+  const publicationDate = snapshot.publishedAt
+    ? new Date(snapshot.publishedAt).toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo" })
+    : "Conteúdo original do site";
+
   return (
     <div className="admin-shell admin-dashboard">
       <aside className="admin-sidebar">
-        <div className="admin-brand"><img src="/monograma.svg" alt="" width="42" /><strong>Ariane Pastana</strong></div>
+        <div className="admin-brand">
+          <span className="admin-emblem"><img src="/monograma.svg" alt="" width="32" /></span>
+          <div><strong>Ariane Pastana</strong><small>Painel administrativo</small></div>
+        </div>
         <nav className="admin-nav" aria-label="Administração">
-          {tabs.map(({ id, label }) => <button type="button" key={id} aria-pressed={tab === id} onClick={() => setTab(id)}>{label}</button>)}
+          {tabs.map(({ id, label }) => (
+            <button type="button" key={id} aria-pressed={tab === id} onClick={() => setTab(id)}>
+              <AdminIcon name={id} /><span>{label}</span>
+            </button>
+          ))}
         </nav>
         <div className="admin-actions">
-          <a href="/" target="_blank" rel="noreferrer">Ver site</a>
           <button type="button" disabled={busy} onClick={() => {
             if (dirty && !window.confirm("Sair e descartar as alterações que ainda não foram publicadas?")) return;
             perform(async () => { await action("logout"); apply(null); });
-          }}>Sair</button>
+          }}><AdminIcon name="logout" />Sair</button>
         </div>
       </aside>
       <main className="admin-workspace">
+      <div className="admin-topbar">
+        <span>Conteúdo do site</span>
+        <a href="/" target="_blank" rel="noreferrer">Ver site <AdminIcon name="external" /></a>
+      </div>
       <header className="admin-header">
-        <p>Painel administrativo</p>
-        <h1>{tabs.find(({ id }) => id === tab).label}</h1>
-        <p>{snapshot.publishedAt ? "Última publicação: " + new Date(snapshot.publishedAt).toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo" }) : "Conteúdo original do site"}</p>
+        <h1>{activeTab.label}</h1>
+        {activeTab.description && <p>{activeTab.description}</p>}
       </header>
       {tab === "overview" && (
+        <>
+        <div className="admin-publication">
+          <div><strong>Última publicação</strong><p>{publicationDate}</p></div>
+          <span className="admin-state" data-dirty={dirty}>{dirty ? "Alterações pendentes" : "Conteúdo publicado"}</span>
+        </div>
         <div className="admin-overview">
           {tabs.filter(({ description }) => description).map(({ id, label, description }) => (
             <button key={id} type="button" onClick={() => setTab(id)}>
+              <span className="admin-card-top"><span className="admin-tile-icon"><AdminIcon name={id} /></span><AdminIcon name="arrow" /></span>
               <strong>{label}</strong>
               <span>{description}</span>
+              <span className="admin-card-count">{counts[id]}</span>
             </button>
           ))}
         </div>
+        </>
       )}
       <fieldset className="admin-editor" disabled={busy}>
         <legend className="admin-sr-only">Editar conteúdo</legend>
@@ -281,6 +396,12 @@ export default function Editor() {
         )}
         {tab === "faq" && <FaqFields groups={draft.faq} onChange={(index, group) => {
           setDraft(current => ({ ...current, faq: current.faq.map((entry, i) => i === index ? group : entry) }));
+        }} />}
+        {tab === "articles" && <ArticleFields articles={draft.articles} onChange={(id, fields) => {
+          setDraft(current => ({
+            ...current,
+            articles: current.articles.map(article => article.id === id ? { ...article, ...fields } : article),
+          }));
         }} />}
       </fieldset>
       <div className="admin-publish">

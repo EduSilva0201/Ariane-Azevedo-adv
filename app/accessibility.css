@@ -1,0 +1,75 @@
+.a11y-trigger {
+  position: fixed;
+  z-index: 11;
+  right: 10px;
+  top: calc(50vh + 28px);
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: linear-gradient(230deg, #3690fa, #2266d2);
+  color: #fdfdfd;
+  cursor: pointer;
+}
+.a11y-trigger:hover { filter: brightness(1.1); }
+
+.a11y-panel {
+  width: min(26rem, calc(100% - 2rem));
+  max-height: calc(100dvh - 2rem);
+  overflow: auto;
+  padding: 1.25rem;
+  border: 1px solid var(--gold);
+  border-radius: 1rem;
+  background: var(--paper);
+  color: var(--ink);
+}
+.a11y-panel::backdrop { background: #0b192faa; }
+.a11y-panel header { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-bottom: 1rem; }
+.a11y-panel h2 { font-size: 2.25rem; line-height: 1.1; }
+.a11y-panel button {
+  min-height: 2.75rem;
+  min-width: 2.75rem;
+  padding: .5rem .75rem;
+  border: 1px solid var(--gold);
+  border-radius: .5rem;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+.a11y-options { display: grid; gap: .5rem; }
+.a11y-options button { display: flex; justify-content: space-between; gap: .75rem; text-align: left; }
+.a11y-options button span { visibility: hidden; }
+.a11y-options button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.a11y-options button[aria-pressed="true"] span { visibility: visible; }
+.a11y-status:empty { display: none; }
+
+html.a11y-zoom { zoom: 1.2; }
+html.a11y-links a { text-decoration: underline !important; text-decoration-thickness: 2px !important; }
+html.a11y-spacing :is(p, li, label, a, button, input, textarea, h1, h2, h3, h4, summary) {
+  line-height: 1.8 !important;
+  letter-spacing: .06em !important;
+  word-spacing: .12em !important;
+}
+html.a11y-contrast { --paper: #000; --ink: #fff; --gold: #ffeb3b; --line: #fff; }
+html.a11y-contrast body,
+html.a11y-contrast :is(header, footer, main, section, article, dialog, details, summary, button, input, textarea, .contact-links a, .whatsapp-float) {
+  background: #000 !important;
+  color: #fff !important;
+  border-color: #fff !important;
+}
+html.a11y-contrast :is(p, span, h1, h2, h3, h4, label, li, em, strong, small, figcaption) { color: #fff !important; }
+html.a11y-contrast body a { color: #ffeb3b !important; }
+html.a11y-contrast .a11y-options button[aria-pressed="true"] { border-color: #ffeb3b !important; }
+html.a11y-motion,
+html.a11y-motion *,
+html.a11y-motion *::before,
+html.a11y-motion *::after {
+  animation-duration: .01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0s !important;
+  scroll-behavior: auto !important;
+}

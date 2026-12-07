@@ -1,6 +1,8 @@
 
 import "./style.css";
 import "./hero.css";
+import "./accessibility.css";
+import Accessibility from "./accessibility";
 import escritorio from "../lib/escritorio.json";
 import { allowIndexing, sharingImage, siteUrl } from "./deployment.mjs";
 
@@ -33,7 +35,7 @@ export default function Layout({ children }) {
         <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(escritorio) }} />
       </head>
-      <body>{children}</body>
+      <body>{children}<Accessibility /></body>
     </html>
   );
 }

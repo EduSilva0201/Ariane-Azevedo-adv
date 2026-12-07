@@ -7,7 +7,6 @@ import Navigation from "./navigation";
 import Hero from "./hero";
 import Script from "next/script";
 import Link from "next/link";
-import { defenseArticles } from "../lib/defense-articles.mjs";
 
 function WhatsAppIcon({ size = 24 }) {
   return (
@@ -19,7 +18,7 @@ function WhatsAppIcon({ size = 24 }) {
 
 export default async function Home() {
   if (adminEnabled) await connection();
-  const { text, images, faq } = (await getPublishedContent()).content;
+  const { text, images, faq, articles } = (await getPublishedContent()).content;
   return (
     <>
 <div className="site-scroll">
@@ -135,7 +134,7 @@ export default async function Home() {
     <section className="shell section-space" id="artigos" aria-labelledby="artigos-titulo">
       <h2 id="artigos-titulo">Artigos jurídicos</h2>
       <div className="area-grid defense-cards">
-        {defenseArticles.map(({ id, title, summary, cover = id }) => (
+        {articles.map(({ id, title, summary, cover = id }) => (
           <article className="area-card" key={id}>
             <img src={`/artigos/${cover}.webp`} alt="" width="960" height="540" loading="lazy" decoding="async" />
             <h3>{title}</h3>
