@@ -1,5 +1,7 @@
 "use client";
 
+import WhatsAppAnchor from "./whatsapp-anchor";
+
 import { useCallback, useEffect, useState } from "react";
 import { whatsappLink } from "../lib/contact.mjs";
 
@@ -45,12 +47,12 @@ export default function Hero({ content, image }) {
             </div>
           </div>
           <div className="hero-actions">
-            <a className="button hero-contact" href={whatsappLink()}>
+            <WhatsAppAnchor className="button hero-contact" href={whatsappLink()}>
               {content["inicio"]["contact"]}
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
                 <path d="M5 12h14m-6-6 6 6-6 6" />
               </svg>
-            </a>
+            </WhatsAppAnchor>
             <a className="action-link" href="#atuacao">{content["inicio"]["areas"]}{" "}<span aria-hidden="true">↓</span></a>
           </div>
           <button

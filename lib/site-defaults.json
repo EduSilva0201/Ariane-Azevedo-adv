@@ -227,6 +227,41 @@
           "answer": "A revisão pode ser cabível quando houver mudança relevante nas necessidades de quem recebe ou nas possibilidades de quem paga."
         }
       ]
+    },
+    {
+      "title": "Criminal e execução penal",
+      "items": [
+        {
+          "question": "Recebi uma intimação criminal. O que devo levar à consulta?",
+          "answer": "Separe a intimação completa, anote quando a recebeu e reúna o número do processo ou do inquérito, se constar no documento. Leve também as decisões e comunicações que já tiver recebido."
+        },
+        {
+          "question": "Quais documentos ajudam a conferir o cálculo da pena?",
+          "answer": "O atestado de pena a cumprir, o cálculo mais recente e os registros de prisão, trabalho ou estudo ajudam a conferir os períodos que já foram considerados."
+        }
+      ]
+    },
+    {
+      "title": "Direito penal militar e defesa de militares",
+      "items": [
+        {
+          "question": "Fui notificado em um procedimento militar. O que devo separar para a consulta?",
+          "answer": "Separe a notificação, anote a data do recebimento e reúna o número do procedimento e os documentos oficiais aos quais você já tem acesso."
+        }
+      ]
+    },
+    {
+      "title": "Civil e patrimonial",
+      "items": [
+        {
+          "question": "Quais documentos ajudam a analisar um problema com um contrato?",
+          "answer": "Separe o contrato e seus aditivos, os comprovantes de pagamento e as comunicações sobre o problema. Organize os fatos em ordem de data para facilitar a análise."
+        },
+        {
+          "question": "Quais documentos devo levar para conversar sobre um imóvel?",
+          "answer": "Se estiverem disponíveis, reúna a matrícula do imóvel, o contrato ou a escritura e os comprovantes relacionados à situação que você deseja esclarecer."
+        }
+      ]
     }
   ],
   "images": {

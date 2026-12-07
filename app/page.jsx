@@ -1,3 +1,4 @@
+import WhatsAppAnchor from "./whatsapp-anchor";
 import { connection } from "next/server";
 import { adminEnabled, getPublishedContent } from "../lib/site-content.mjs";
 import Faq from "./faq";
@@ -55,7 +56,7 @@ export default async function Home() {
             <p>{text["area-previdenciario"]["p-2"]}</p>
             <a className="back-to-situations" href="#como-posso-ajudar">Voltar às situações</a>
           </details>
-          <a className="area-contact" href={whatsappLink("Olá! Gostaria de informações sobre atendimento jurídico na área de previdenciário e assistencial.")}>Informações sobre esta área</a>
+          <WhatsAppAnchor className="area-contact" href={whatsappLink("Olá! Gostaria de informações sobre atendimento jurídico na área de previdenciário e assistencial.")}>Informações sobre esta área</WhatsAppAnchor>
         </article>
         <article className="area-card" id="consumidor">
           <h3>{text["area-consumidor"]["h3-1"]}</h3>
@@ -65,7 +66,7 @@ export default async function Home() {
             <p>{text["area-consumidor"]["p-2"]}</p>
             <a className="back-to-situations" href="#como-posso-ajudar">Voltar às situações</a>
           </details>
-          <a className="area-contact" href={whatsappLink("Olá! Gostaria de informações sobre atendimento jurídico na área de consumidor e fraudes bancárias.")}>Informações sobre esta área</a>
+          <WhatsAppAnchor className="area-contact" href={whatsappLink("Olá! Gostaria de informações sobre atendimento jurídico na área de consumidor e fraudes bancárias.")}>Informações sobre esta área</WhatsAppAnchor>
         </article>
         <article className="area-card" id="familia">
           <h3>{text["area-familia"]["h3-1"]}</h3>
@@ -75,7 +76,7 @@ export default async function Home() {
             <p>{text["area-familia"]["p-2"]}</p>
             <a className="back-to-situations" href="#como-posso-ajudar">Voltar às situações</a>
           </details>
-          <a className="area-contact" href={whatsappLink("Olá! Gostaria de informações sobre atendimento jurídico na área de família.")}>Informações sobre esta área</a>
+          <WhatsAppAnchor className="area-contact" href={whatsappLink("Olá! Gostaria de informações sobre atendimento jurídico na área de família.")}>Informações sobre esta área</WhatsAppAnchor>
         </article>
         <article className="area-card" id="criminal">
           <h3>{text["area-criminal"]["h3-1"]}</h3>
@@ -88,7 +89,7 @@ export default async function Home() {
             <p>{text["area-criminal"]["p-2"]}</p>
             <a className="back-to-situations" href="#como-posso-ajudar">Voltar às situações</a>
           </details>
-          <a className="area-contact" href={whatsappLink("Olá! Gostaria de informações sobre Direito Criminal e Execução Penal.")}>Informações sobre esta área</a>
+          <WhatsAppAnchor className="area-contact" href={whatsappLink("Olá! Gostaria de informações sobre Direito Criminal e Execução Penal.")}>Informações sobre esta área</WhatsAppAnchor>
         </article>
         <article className="area-card" id="militar">
           <h3>{text["area-militar"]["h3-1"]}</h3>
@@ -101,7 +102,7 @@ export default async function Home() {
             </ul>
             <a className="back-to-situations" href="#como-posso-ajudar">Voltar às situações</a>
           </details>
-          <a className="area-contact" href={whatsappLink("Olá! Gostaria de informações sobre Direito Penal Militar e Defesa de Militares.")}>Informações sobre esta área</a>
+          <WhatsAppAnchor className="area-contact" href={whatsappLink("Olá! Gostaria de informações sobre Direito Penal Militar e Defesa de Militares.")}>Informações sobre esta área</WhatsAppAnchor>
         </article>
         <article className="area-card" id="civil">
           <h3>{text["area-civil"]["h3-1"]}</h3>
@@ -111,7 +112,7 @@ export default async function Home() {
             <p>{text["area-civil"]["p-2"]}</p>
             <a className="back-to-situations" href="#como-posso-ajudar">Voltar às situações</a>
           </details>
-          <a className="area-contact" href={whatsappLink("Olá! Gostaria de informações sobre atendimento jurídico na área de civil e patrimonial.")}>Informações sobre esta área</a>
+          <WhatsAppAnchor className="area-contact" href={whatsappLink("Olá! Gostaria de informações sobre atendimento jurídico na área de civil e patrimonial.")}>Informações sobre esta área</WhatsAppAnchor>
         </article>
       </div>
     </section>
@@ -134,11 +135,11 @@ export default async function Home() {
     <section className="shell section-space" id="artigos" aria-labelledby="artigos-titulo">
       <h2 id="artigos-titulo">Artigos jurídicos</h2>
       <div className="area-grid defense-cards">
-        {defenseArticles.map(({ id, title, summary, fictional }) => (
+        {defenseArticles.map(({ id, title, summary, cover = id }) => (
           <article className="area-card" key={id}>
-            <img src={`/artigos/${id}.webp`} alt="" width="960" height="540" loading="lazy" decoding="async" />
+            <img src={`/artigos/${cover}.webp`} alt="" width="960" height="540" loading="lazy" decoding="async" />
             <h3>{title}</h3>
-            <p>{fictional && <><strong>Exemplo fictício</strong><br /></>}{summary}</p>
+            <p>{summary}</p>
             <Link className="area-contact" href={`/artigos#${id}`} aria-label={`Ler artigo sobre ${title.toLowerCase()}`}>Ler artigo</Link>
           </article>
         ))}
@@ -169,7 +170,7 @@ export default async function Home() {
           <ul><li>{text["consultoria"]["text5"]}</li><li>{text["consultoria"]["text6"]}</li><li>{text["consultoria"]["text7"]}</li><li>{text["consultoria"]["text8"]}</li></ul>
           <a className="back-to-situations" href="#como-posso-ajudar">Voltar às situações</a>
         </details>
-        <a className="area-contact on-paper" href={whatsappLink("Olá! Gostaria de informações sobre atendimento em consultoria jurídica.")}>Informações sobre esta área</a>
+        <WhatsAppAnchor className="area-contact on-paper" href={whatsappLink("Olá! Gostaria de informações sobre atendimento em consultoria jurídica.")}>Informações sobre esta área</WhatsAppAnchor>
       </div>
     </section>
     <section className="about" id="atendimento" aria-labelledby="atendimento-titulo">
@@ -182,7 +183,7 @@ export default async function Home() {
             <li><strong>{text["atendimento"]["step3"]}</strong><p>{text["atendimento"]["stepText3"]}</p></li>
           </ol>
           <p>{text["atendimento"]["text4"]}</p>
-          <a className="button on-paper" href={whatsappLink()}>Informações sobre atendimento</a>
+          <WhatsAppAnchor className="button on-paper" href={whatsappLink()}>Informações sobre atendimento</WhatsAppAnchor>
         </div>
         <figure className="editorial-photo atendimento-photo"><img src={images.atendimento.src} srcSet={images.atendimento.srcSet} sizes="(max-width: 760px) min(calc(100vw - 2rem), 24rem), (min-width: 70rem) clamp(26rem, 28vw, 30rem), min(calc(44vw - 3.5rem), 29rem)" alt={images.atendimento.alt} width={images.atendimento.width || 720} height={images.atendimento.height || 941} loading="lazy" decoding="async" /></figure>
       </div>
@@ -199,14 +200,20 @@ export default async function Home() {
           <p className="locations">{text["contato"]["location"]}</p>
         </div>
         <div className="contact-links">
-          <a href={whatsappLink()} aria-label="WhatsApp profissional" title="WhatsApp profissional">
+          <WhatsAppAnchor href={whatsappLink()} aria-label="WhatsApp profissional" title="WhatsApp profissional">
             <WhatsAppIcon />
-          </a>
-          <a href="https://www.instagram.com/arianeazevedo.adv/" aria-label="Instagram" title="Instagram">
+          </WhatsAppAnchor>
+          <a href={"https://www.instagram.com/arianepastana.adv?knvt=MWc1MDNzNTVqbjJwZg%3D%3D&utm_source=qr"} aria-label="Instagram" title="Instagram">
             <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true" focusable="false">
               <rect x="3" y="3" width="18" height="18" rx="5" />
               <circle cx="12" cy="12" r="4" />
               <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+            </svg>
+          </a>
+          <a href="mailto:arianeazevedo456@gmail.com" aria-label="Enviar e-mail para Ariane Pastana" title="E-mail">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+              <rect x="3" y="5" width="18" height="14" rx="2" />
+              <path d="m4 7 8 6 8-6" />
             </svg>
           </a>
           <a href="https://youtube.com/@ariane_pastana_advogada?si=mi-RBpju4I2H3aYB" aria-label="YouTube" title="YouTube">
@@ -226,10 +233,13 @@ export default async function Home() {
   <footer className="shell footer">
     <div>
       <strong>© {new Date().getFullYear()} Ariane Valéria de Amorim Pastana de Azevedo | {text["inicio"]["registration"]}</strong>
-      <p>As informações deste site têm caráter informativo e não substituem consulta jurídica individualizada.</p>
     </div>
     <div className="footer-links">
-      <nav aria-label="Navegação do rodapé"><a href="/privacidade/">Política de privacidade</a><a href="#inicio">Voltar ao início</a></nav>
+      <nav aria-label="Navegação do rodapé">
+        <a href="/privacidade/">Política de privacidade</a>
+        <a href="/termos-de-uso/">Termos de uso</a>
+        <a href="#inicio">Voltar ao início</a>
+      </nav>
       <p className="developer-credit">
         Desenvolvido por <a className="developer-mark" href="mailto:silvaeduardo.devfs@gmail.com" aria-label="Enviar e-mail para Eduardo Silva"><span aria-hidden="true">ES</span></a>
       </p>
@@ -238,7 +248,7 @@ export default async function Home() {
   </div>
 
   <aside aria-label="Canal de atendimento">
-    <a className="whatsapp-float" href={whatsappLink()} aria-label="WhatsApp — informações sobre atendimento"><WhatsAppIcon /></a>
+    <WhatsAppAnchor className="whatsapp-float" href={whatsappLink()} aria-label="WhatsApp — informações sobre atendimento"><WhatsAppIcon /></WhatsAppAnchor>
   </aside>
   <Script src="/site.js" />
     </>
